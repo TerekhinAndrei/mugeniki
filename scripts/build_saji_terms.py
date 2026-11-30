@@ -19,7 +19,7 @@ SAJI_SHARE = 0.45
 ITEMS = [
     # slug, иероглифы, английское имя, розница ¥, объём м³/шт, склад
     ("saji-ohitsu-white", "おひつ白", "Ohitsu rice tub, white", 2400, 0.0040, True),
-    ("saji-manpuku-donabe", "土鍋 萬福", "Manpuku donabe 8 gou", 3740, 0.0040, True),
+    ("saji-manpuku-donabe", "土鍋 萬福", "Manpuku donabe 6 gou", 5500, 0.0040, True),
     ("saji-hagama-donabe", "羽釜の土鍋", "Hagama donabe", 11000, 0.0040, False),
     ("saji-yamabuki-rice-pot", "山吹ごはん鍋", "Yamabuki rice pot", 12000, 0.0040, False),
     ("saji-ikki-sanyaku", "一器三役", "Ikki-sanyaku pot, three uses", 12100, 0.0040, False),

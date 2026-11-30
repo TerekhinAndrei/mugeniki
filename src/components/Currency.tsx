@@ -61,7 +61,7 @@ export function Price({
     <span style={{ display: "inline-flex", alignItems: "baseline", gap: ".5rem", flexWrap: "wrap" }}>
       <span style={{ fontSize: size }}>{formatMoney(fromJpy(jpy, currency), currency)}</span>
       <span style={{ fontSize: "0.68rem", color: mutedColor }}>
-        {formatJpy(jpy)} in Japan
+        {formatJpy(jpy)}
       </span>
     </span>
   );
