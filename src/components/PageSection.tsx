@@ -78,7 +78,7 @@ export function FactGrid({
   items,
   columns = 3,
 }: {
-  items: { label: string; value: string }[];
+  items: { label: string; value: React.ReactNode }[];
   columns?: 2 | 3;
 }) {
   return (

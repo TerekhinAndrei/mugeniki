@@ -10,6 +10,8 @@ import SectionContact from "@/components/SectionContact";
 import Image from "next/image";
 import { products, getProduct, formatYen } from "@/data/products";
 import { getPhoto } from "@/lib/photos";
+import { CurrencySwitch, Price } from "@/components/Currency";
+import { RATE_DATE } from "@/lib/currency";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -133,11 +135,16 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     label: (p.priceNote ?? "").startsWith("EXW")
                       ? "Price in Japan, ex-works"
                       : "Price in Japan",
-                    value: formatYen(p.priceJpy),
+                    value: <Price jpy={p.priceJpy} size="0.95rem" mutedColor="var(--muted)" />,
                   },
                   { label: "Availability and export", value: p.exportStatus },
                 ]}
               />
+              <p style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--muted)", lineHeight: 1.7 }}>
+                The yen figure is the workshop's own price in Japan, tax included. The other currency is a conversion at the
+                European Central Bank rate of {RATE_DATE} — not a local price.{" "}
+                <CurrencySwitch />
+              </p>
               <p style={{ marginTop: "1.5rem", fontSize: "0.9rem", color: "var(--muted)", lineHeight: 1.7 }}>
                 Wholesale price, minimum order, packing and lead time are quoted for your order
                 and your market.

@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Product, formatYen } from "@/data/products";
+import { Product } from "@/data/products";
 import { getPhoto, photoLine } from "@/lib/photos";
+import { CurrencySwitch, Price } from "@/components/Currency";
 
 function ProductImage({
   slug,
@@ -78,6 +79,12 @@ export default function CatalogueGrid({ products }: { products: Product[] }) {
             </button>
           );
         })}
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: ".5rem" }}>
+          <span style={{ fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "rgba(255,255,255,.5)" }}>
+            Currency
+          </span>
+          <CurrencySwitch dark />
+        </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -125,9 +132,9 @@ export default function CatalogueGrid({ products }: { products: Product[] }) {
                 <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,.7)", marginBottom: "1rem" }}>
                   {p.nameJa} · {p.makerJa}
                 </p>
-                <p style={{ fontSize: "0.9rem", marginTop: "auto", color: "rgba(255,255,255,.92)" }}>
-                  {formatYen(p.priceJpy)}
-                  <span style={{ fontSize: "0.72rem", color: "rgba(255,255,255,.55)", marginLeft: ".5rem" }}>
+                <p style={{ fontSize: "0.92rem", marginTop: "auto", color: "rgba(255,255,255,.92)" }}>
+                  <Price jpy={p.priceJpy} />
+                  <span style={{ fontSize: "0.68rem", color: "rgba(255,255,255,.55)", marginLeft: ".5rem" }}>
                     {p.priceJpy !== null
                       ? (p.priceNote ?? "").startsWith("EXW")
                         ? "EXW Japan"
