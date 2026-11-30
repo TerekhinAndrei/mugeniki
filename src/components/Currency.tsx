@@ -1,7 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CURRENCIES, Currency, RATE_DATE, formatJpy, formatMoney, fromJpy } from "@/lib/currency";
+import { CURRENCIES, Currency, formatJpy, formatMoney, fromJpy } from "@/lib/currency";
+import { FALLBACK_RATES, type Rates } from "@/lib/rates";
 
 const KEY = "mugeniki-currency";
 let current: Currency = "EUR";
@@ -46,10 +47,12 @@ export function useCurrency(): Currency {
 /** Цена в валюте витрины и рядом — йена мастерской, из которой она пересчитана */
 export function Price({
   jpy,
+  rates = FALLBACK_RATES,
   size = "1.05rem",
   mutedColor = "rgba(255,255,255,.55)",
 }: {
   jpy: number | null;
+  rates?: Rates;
   size?: string;
   mutedColor?: string;
 }) {
@@ -59,16 +62,14 @@ export function Price({
   }
   return (
     <span style={{ display: "inline-flex", alignItems: "baseline", gap: ".5rem", flexWrap: "wrap" }}>
-      <span style={{ fontSize: size }}>{formatMoney(fromJpy(jpy, currency), currency)}</span>
-      <span style={{ fontSize: "0.68rem", color: mutedColor }}>
-        {formatJpy(jpy)}
-      </span>
+      <span style={{ fontSize: size }}>{formatMoney(fromJpy(jpy, currency, rates), currency)}</span>
+      <span style={{ fontSize: "0.68rem", color: mutedColor }}>{formatJpy(jpy)}</span>
     </span>
   );
 }
 
 /** Переключатель валюты витрины */
-export function CurrencySwitch({ dark = false }: { dark?: boolean }) {
+export function CurrencySwitch({ dark = false, rates = FALLBACK_RATES }: { dark?: boolean; rates?: Rates }) {
   const currency = useCurrency();
   const base = dark ? "rgba(255,255,255,.55)" : "var(--muted)";
   const active = dark ? "#fff" : "var(--dark)";
@@ -80,7 +81,7 @@ export function CurrencySwitch({ dark = false }: { dark?: boolean }) {
           type="button"
           onClick={() => setCurrency(c)}
           aria-pressed={currency === c}
-          title={`Prices shown in ${c}, converted from yen at the rate of ${RATE_DATE}`}
+          title={`Prices shown in ${c}, converted from yen at the European Central Bank rate of ${rates.date}`}
           style={{
             fontFamily: "var(--font-archivo), system-ui, sans-serif",
             fontSize: "0.62rem",

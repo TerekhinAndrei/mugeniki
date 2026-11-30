@@ -11,7 +11,9 @@ import Image from "next/image";
 import { products, getProduct } from "@/data/products";
 import { getPhoto } from "@/lib/photos";
 import { CurrencySwitch, Price } from "@/components/Currency";
-import { RATE_DATE } from "@/lib/currency";
+import { getRates } from "@/lib/rates";
+
+export const revalidate = 3600; // курс ЕЦБ обновляется сам, раз в час
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -36,6 +38,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
+  const rates = await getRates();
 
   const others = products.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
 
@@ -135,15 +138,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     label: (p.priceNote ?? "").startsWith("EXW")
                       ? "Price in Japan, ex-works"
                       : "Price in Japan",
-                    value: <Price jpy={p.priceJpy} size="0.95rem" mutedColor="var(--muted)" />,
+                    value: <Price jpy={p.priceJpy} rates={rates} size="0.95rem" mutedColor="var(--muted)" />,
                   },
                   { label: "Availability and export", value: p.exportStatus },
                 ]}
               />
               <p style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--muted)", lineHeight: 1.7 }}>
                 The yen figure is the workshop's own price in Japan, tax included. The other currency is a conversion at the
-                European Central Bank rate of {RATE_DATE} — not a local price.{" "}
-                <CurrencySwitch />
+                European Central Bank rate of {rates.date} — not a local price.{" "}
+                <CurrencySwitch rates={rates} />
               </p>
               <p style={{ marginTop: "1.5rem", fontSize: "0.9rem", color: "var(--muted)", lineHeight: 1.7 }}>
                 Wholesale price, minimum order, packing and lead time are quoted for your order
@@ -187,7 +190,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     <h3 className="card-title" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.15rem", fontWeight: 500 }}>
                       {o.name}
                     </h3>
-                    <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: ".4rem" }}><Price jpy={o.priceJpy} size="0.85rem" mutedColor="var(--muted)" /></p>
+                    <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: ".4rem" }}><Price jpy={o.priceJpy} rates={rates} size="0.85rem" mutedColor="var(--muted)" /></p>
                   </div>
                 </Link>
               ))}

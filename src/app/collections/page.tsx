@@ -7,6 +7,9 @@ import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 import CatalogueGrid from "@/components/CatalogueGrid";
 import { products } from "@/data/products";
+import { getRates } from "@/lib/rates";
+
+export const revalidate = 3600; // курс ЕЦБ обновляется сам, раз в час
 
 const makerCount = new Set(products.map((p) => p.maker)).size;
 const placeCount = new Set(products.map((p) => p.region)).size;
@@ -18,7 +21,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/collections" },
 };
 
-export default function CollectionsPage() {
+export default async function CollectionsPage() {
+  const rates = await getRates();
+
   return (
     <>
       <Nav />
@@ -41,7 +46,7 @@ export default function CollectionsPage() {
         </PageSection>
 
         <PageSection label="The collection" title="Filter by what you need" tone="dark">
-          <CatalogueGrid products={products} />
+          <CatalogueGrid products={products} rates={rates} />
         </PageSection>
 
         <PageSection label="Next step" title="From a page to a purchase order">
