@@ -1,5 +1,8 @@
 import { Resend } from "resend";
 import { NextResponse } from "next/server";
+import { createLead, storeKind } from "@/lib/crm/store";
+
+export const runtime = "nodejs";
 
 const TO = process.env.INQUIRY_TO || "info@terekhindt.com";
 const FROM = process.env.INQUIRY_FROM || "Mugeniki Website <onboarding@resend.dev>";
@@ -89,12 +92,33 @@ export async function POST(req: Request) {
   const interestList = (body.interests ?? []).length ? body.interests!.join(", ") : "—";
   const complianceList = (body.compliance ?? []).length ? body.compliance!.join(", ") : "—";
 
-  const archived = await archive(body, at);
-
-  // Google-скрипт уже положил заявку в таблицу и отправил письма — Resend не нужен.
-  if (archived === "saved") {
-    return NextResponse.json({ ok: true, delivered: "google" });
+  // 1. Сначала заявка ложится в закрытую CRM на сайте.
+  let stored: "crm" | "none" | "failed" = "none";
+  if (storeKind() !== "none") {
+    try {
+      await createLead({
+        at,
+        company,
+        name,
+        email,
+        industry: body.industry ?? "",
+        interests: body.interests ?? [],
+        quantity: body.quantity ?? "",
+        market: body.market ?? "",
+        deadline: body.deadline ?? "",
+        compliance: body.compliance ?? [],
+        message,
+        page: body.page ?? "",
+      });
+      stored = "crm";
+    } catch (err) {
+      console.error("CRM write error:", err);
+      stored = "failed";
+    }
   }
+
+  // 2. Резерв: пока CRM не настроена, заявка уходит в старый веб-хук, если он задан.
+  const archived = stored === "crm" ? "saved" : await archive(body, at);
 
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
@@ -127,12 +151,15 @@ export async function POST(req: Request) {
 
   if (error) {
     console.error("Resend error:", error);
+    if (stored === "crm") {
+      // Заявка уже в CRM — она не потеряна, даже если письмо не ушло.
+      return NextResponse.json({ ok: true, delivered: "crm" });
+    }
     if (archived === "saved") {
-      // The lead is safe in the sheet even though the email failed.
       return NextResponse.json({ ok: true, delivered: "archive" });
     }
     return NextResponse.json({ error: "We could not deliver the inquiry. Please write to info@terekhindt.com." }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true, delivered: "email", archive: archived });
+  return NextResponse.json({ ok: true, delivered: "email", stored, archive: archived });
 }

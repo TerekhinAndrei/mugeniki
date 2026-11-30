@@ -334,6 +334,18 @@ def check_currency(prods):
     ok("валюта", f"пересчёт сверен по {checked} позициям, курс ЕЦБ {date} = {jpy} ¥/€")
 
 
+# ---------------------------------------------------------------- 6б. CRM
+def check_crm():
+    for path in ("/studio", "/api/studio/leads", "/api/studio/export"):
+        code = get(f"{BASE}{path}")[1]
+        if code == 200:
+            fail("CRM", f"{path} открыт без пароля")
+        elif code in (401, 503):
+            ok("CRM", f"{path} закрыт ({code})")
+        else:
+            fail("CRM", f"{path} отвечает {code}, ожидалось 401 или 503")
+
+
 # ---------------------------------------------------------------- 7. форма
 def check_form():
     body = json.dumps({"name": "Probe"})
@@ -367,6 +379,7 @@ def main():
         check_counts(prods, photos)
         check_stale(pages)
         check_currency(prods)
+        check_crm()
         check_form()
 
     print(f"\nПРОВАЛОВ: {len(FAILS)} | предупреждений: {len(WARNS)} | пройдено: {len(OK)}\n")

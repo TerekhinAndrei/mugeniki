@@ -1,0 +1,47 @@
+{
+  "leads": [
+    {
+      "at": "2026-11-30T16:46:42.069Z",
+      "company": "Atelier Nord",
+      "name": "Lars Holm",
+      "email": "lars@example.fr",
+      "industry": "Design studio",
+      "interests": [
+        "Corporate gifting"
+      ],
+      "quantity": "1200 units",
+      "market": "France",
+      "deadline": "",
+      "compliance": [],
+      "message": "Gift set for clients.",
+      "page": "/corporate-gifting",
+      "id": "96634b02-d339-4648-9547-238cedccdea5",
+      "status": "new",
+      "notes": "",
+      "updated": "2026-11-30T17:16:42.069Z"
+    },
+    {
+      "at": "2026-11-30T16:16:42.065Z",
+      "company": "Hotel Adlon Berlin",
+      "name": "Anna Weber",
+      "email": "a.weber@example.de",
+      "industry": "Hotel",
+      "interests": [
+        "Tableware",
+        "Lacquerware"
+      ],
+      "quantity": "300–600 per SKU",
+      "market": "Germany",
+      "deadline": "Q2 2027",
+      "compliance": [
+        "EU 1935/2004"
+      ],
+      "message": "Need dinnerware for 120 rooms.\nSamples please.",
+      "page": "/wholesale",
+      "id": "8d4a01a9-2f0a-4fad-92c8-bff85ff41c55",
+      "status": "qualifying",
+      "notes": "Call back Tuesday",
+      "updated": "2026-11-30T17:16:42.072Z"
+    }
+  ]
+}
