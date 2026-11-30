@@ -347,8 +347,20 @@ def check_form():
         fail("форма", f"неполная заявка вернула {code}, ожидалось 400")
 
 
+# ---------------------------------------------------------------- 0. сборка
+def check_build():
+    r = subprocess.run(["npx", "tsc", "--noEmit"], cwd=ROOT, capture_output=True, timeout=420)
+    errs = [l for l in r.stdout.decode("utf-8", "replace").splitlines() if ": error TS" in l]
+    if errs:
+        for e in errs[:10]:
+            fail("сборка", "ошибка типов, деплой Vercel упадёт", e.strip()[:110])
+    else:
+        ok("сборка", "TypeScript собирается без ошибок")
+
+
 # ---------------------------------------------------------------- main
 def main():
+    check_build()
     prods, photos = check_data()
     pages = check_live()
     if pages:
