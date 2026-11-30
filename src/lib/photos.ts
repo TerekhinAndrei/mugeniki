@@ -12,6 +12,7 @@ export type PhotoCredit = {
   credit: string;
   local: string;
   bytes: number;
+  kind?: "maker" | "archive";
 };
 
 const table = photos as Record<string, PhotoCredit>;
@@ -22,6 +23,7 @@ export function getPhoto(slug: string): PhotoCredit | null {
 
 /** Short line for a card: licence and collection */
 export function photoLine(p: PhotoCredit): string {
+  if (p.kind === "maker") return `Photo ${p.artist}`;
   return `${p.license} · ${p.artist}`;
 }
 

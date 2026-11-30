@@ -100,11 +100,23 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                       />
                     </div>
                     <p style={{ fontSize: "0.72rem", color: "var(--muted)", marginTop: "0.75rem", lineHeight: 1.6 }}>
-                      Archive photograph of comparable ware. Photo {photo.artist},{" "}
-                      {photo.license},{" "}
-                      <a href={photo.page} target="_blank" rel="noopener noreferrer" style={{ color: "var(--dark)", textDecoration: "underline" }}>
-                        Wikimedia Commons
-                      </a>.
+                      {photo.kind === "maker" ? (
+                        <>
+                          Photograph of this piece, {photo.artist},{" "}
+                          <a href={photo.page} target="_blank" rel="noopener noreferrer" style={{ color: "var(--dark)", textDecoration: "underline" }}>
+                            from the workshop&apos;s own shop
+                          </a>
+                          . Used with credit.
+                        </>
+                      ) : (
+                        <>
+                          Archive photograph of comparable ware. Photo {photo.artist}, {photo.license},{" "}
+                          <a href={photo.page} target="_blank" rel="noopener noreferrer" style={{ color: "var(--dark)", textDecoration: "underline" }}>
+                            Wikimedia Commons
+                          </a>
+                          .
+                        </>
+                      )}
                     </p>
                   </>
                 );

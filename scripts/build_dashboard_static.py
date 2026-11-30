@@ -660,7 +660,7 @@ PAGE = (PAGE
         .replace("__CAT_OPTS__", CAT_OPTS)
         .replace("__RATE__", str(JPY)))
 
-out = pathlib.Path("mugeniki-dashboard.html")
+out = pathlib.Path(__file__).resolve().parents[2] / "mugeniki-dashboard.html"
 out.write_text(PAGE, encoding="utf-8")
 print("saved", out, len(PAGE.encode()), "bytes")
 print("поставщиков:", len(SUP), "товаров:", len(PROD), "писем:", len(MAIL))

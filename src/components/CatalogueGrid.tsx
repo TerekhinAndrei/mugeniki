@@ -137,7 +137,7 @@ export default function CatalogueGrid({ products }: { products: Product[] }) {
                 </p>
                 {photo && (
                   <p style={{ fontSize: "0.62rem", color: "rgba(255,255,255,.5)", marginTop: ".5rem" }}>
-                    Archive photograph · {photoLine(photo)}
+                    {photo.kind === "maker" ? "Workshop photograph" : "Archive photograph"} · {photoLine(photo)}
                   </p>
                 )}
               </div>
