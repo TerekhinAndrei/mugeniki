@@ -91,6 +91,11 @@ export async function POST(req: Request) {
 
   const archived = await archive(body, at);
 
+  // Google-скрипт уже положил заявку в таблицу и отправил письма — Resend не нужен.
+  if (archived === "saved") {
+    return NextResponse.json({ ok: true, delivered: "google" });
+  }
+
   const resend = new Resend(process.env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
     from: FROM,
