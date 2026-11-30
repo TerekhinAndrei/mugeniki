@@ -71,13 +71,22 @@ export default function SectionContact() {
           deadline: data.get("deadline"),
           compliance,
           message: data.get("message"),
+          page: typeof window !== "undefined" ? window.location.pathname : "",
+          website: data.get("website"),
         }),
       });
 
-      if (!res.ok) throw new Error("Failed to send");
+      if (!res.ok) {
+        const detail = await res.json().catch(() => null);
+        throw new Error(detail?.error || "Failed to send");
+      }
       setSubmitted(true);
-    } catch {
-      setError("Something went wrong. Please try again or email us directly.");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message && err.message !== "Failed to send"
+          ? `${err.message} Or write to info@terekhindt.com.`
+          : "Something went wrong. Please try again or email us directly at info@terekhindt.com.",
+      );
     } finally {
       setLoading(false);
     }
@@ -110,6 +119,10 @@ export default function SectionContact() {
 
         <RevealWrapper delay={1}>
           <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+            <div style={{ position: "absolute", left: "-9999px", width: 1, height: 1, overflow: "hidden" }} aria-hidden="true">
+              <label htmlFor="website">Website</label>
+              <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               <div>
                 <label style={labelStyle} htmlFor="company">Company Name</label>
