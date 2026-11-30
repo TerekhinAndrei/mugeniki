@@ -1,0 +1,88 @@
+
+ПРОВАЛОВ: 15 | предупреждений: 56 | пройдено: 11
+
+  ✗ [данные] toa-kitchen-shears: источник не ссылка — Maker's price list (ZENROKU) of 24.11.2026 and the maker's own quotation No. 3 of 25.11.2026
+  ✗ [данные] toa-kitchen-scissors-tdk-9: источник не ссылка — Maker's price list (ZENROKU), sent by e-mail 24.11.2026
+  ✗ [данные] toa-santoku-aus8: источник не ссылка — Maker's price list (ZENROKU) of 24.11.2026 and the maker's own quotation No. 3 of 25.11.2026
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fbizen-flower-plate.jpg&amp;w=3840&amp;
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fbizen-guinomi-medium.jpg&amp;w=3840&am
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fbizen-guinomi-small.jpg&amp;w=3840&amp
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fbizen-hibi-spoon.jpg&amp;w=3840&amp;q=
+  ✗ [техника] картинка 0 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fbizen-round-plate-5sun.jpg&amp;w=3840&
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fdessert-cup-large.jpg&amp;w=3840&amp;q
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fhana-musubi-bowl.jpg&amp;w=3840&amp;q=
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fkagetsu-inaho-white-2gou.jpg&amp;w=384
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fkagetsu-inaho-white-3gou.jpg&amp;w=384
+  ✗ [техника] картинка 400 — https://mugeneki.com/_next/image?url=%2Fcatalogue%2Fkagetsu-inaho-white-4gou.jpg&amp;w=384
+  ✗ [согласованность] мастерские: девять: в тексте (), в данных (9,)
+  ✗ [формулировки] /makers: склад, которого нет — in stock
+
+  · [данные] позиции без фото — baizan-jimoto-mug, baizan-karakusa-mug, toa-kitchen-shears, toa-washou-scissors, toa-kitchen-scissors-tdk-9, toa-santoku-aus8
+  · [доступность] /: ссылка без текста
+  · [доступность] /collections: ссылка без текста
+  · [доступность] /wholesale: ссылка без текста
+  · [доступность] /hospitality: ссылка без текста
+  · [доступность] /crafts: ссылка без текста
+  · [доступность] /crafts/arita-porcelain: ссылка без текста
+  · [доступность] /crafts/yamanaka-lacquer: ссылка без текста
+  · [доступность] /crafts/seki-blades: ссылка без текста
+  · [доступность] /engraving: ссылка без текста
+  · [доступность] /restoration: ссылка без текста
+  · [доступность] /makers: ссылка без текста
+  · [доступность] /collections/konoha-round-donburi: ссылка без текста
+  · [доступность] /collections/kohanako-round-donburi-large: ссылка без текста
+  · [доступность] /collections/hana-musubi-mokko-kobachi: ссылка без текста
+  · [доступность] /collections/sanbo-naburi-bachi: ссылка без текста
+  · [доступность] /collections/rinka-plate-large: ссылка без текста
+  · [доступность] /collections/kikuzaki-oval-plate: ссылка без текста
+  · [доступность] /collections/rim-octagonal-plate: ссылка без текста
+  · [доступность] /collections/canele-mug: ссылка без текста
+  · [доступность] /collections/shochikubai-small-dish-set: ссылка без текста
+  · [доступность] /collections/dessert-cup-large: ссылка без текста
+  · [доступность] /collections/shinogi-soba-choko: ссылка без текста
+  · [доступность] /collections/saji-manpuku-donabe: ссылка без текста
+  · [доступность] /collections/saji-yamabuki-rice-pot: ссылка без текста
+  · [доступность] /collections/saji-ikki-sanyaku: ссылка без текста
+  · [доступность] /collections/saji-hagama-donabe: ссылка без текста
+  · [доступность] /collections/saji-an-kyusu: ссылка без текста
+  · [доступность] /collections/saji-ohitsu-white: ссылка без текста
+  · [доступность] /collections/saji-caldera-pot: ссылка без текста
+  · [доступность] /collections/maruyoshi-tsuyatsuya-rice-pot: ссылка без текста
+  · [доступность] /collections/maruyoshi-manmaru-ohitsu: ссылка без текста
+  · [доступность] /collections/maruyoshi-tsuyatsuya-rice-bowl: ссылка без текста
+  · [доступность] /collections/maruyoshi-mazemaze-bowl: ссылка без текста
+  · [доступность] /collections/maruyoshi-benry-teapot-hira: ссылка без текста
+  · [доступность] /collections/maruyoshi-ippuku-bowl: ссылка без текста
+  · [доступность] /collections/bizen-guinomi-medium: ссылка без текста
+  · [доступность] /collections/bizen-guinomi-small: ссылка без текста
+  · [доступность] /collections/bizen-round-plate-5sun: ссылка без текста
+  · [доступность] /collections/bizen-flower-plate: ссылка без текста
+  · [доступность] /collections/bizen-hibi-spoon: ссылка без текста
+  · [доступность] /collections/kagetsu-inaho-white-2gou: ссылка без текста
+  · [доступность] /collections/kagetsu-inaho-white-3gou: ссылка без текста
+  · [доступность] /collections/kagetsu-inaho-white-4gou: ссылка без текста
+  · [доступность] /collections/taya-hibi-soup-bowl: ссылка без текста
+  · [доступность] /collections/taya-lacquer-spoon: ссылка без текста
+  · [доступность] /collections/taya-saigetsu-deep-bowl: ссылка без текста
+  · [доступность] /collections/baizan-jimoto-mug: ссылка без текста
+  · [доступность] /collections/baizan-karakusa-mug: ссылка без текста
+  · [доступность] /collections/toa-kitchen-shears: ссылка без текста
+  · [доступность] /collections/toa-washou-scissors: ссылка без текста
+  · [доступность] /collections/toa-kitchen-scissors-tdk-9: ссылка без текста
+  · [доступность] /collections/toa-santoku-aus8: ссылка без текста
+  · [доступность] /collections/kashogama-ido-tea-bowl: ссылка без текста
+  · [доступность] /collections/kashogama-kintenmoku-mizusashi: ссылка без текста
+  · [доступность] /collections/kashogama-hotel-tableware: ссылка без текста
+
+пройдено:
+  ✓ [данные] позиций в products.ts: 44
+  ✓ [данные] слаги уникальны
+  ✓ [данные] с фото: 38 из 44; без фото: 6
+  ✓ [техника] в sitemap 55 адресов
+  ✓ [техника] внутренних ссылок проверено: 61
+  ✓ [техника] разметка schema.org разбирается
+  ✓ [согласованность] главная: позиции/мастерские: (44, 9)
+  ✓ [согласованность] каталог: позиции/мастерские/города: (44, 9, 7)
+  ✓ [согласованность] /makers: все семь регионов на месте
+  ✓ [валюта] пересчёт сверен по 39 позициям, курс ЕЦБ 2026-11-30 = 173.91 ¥/€
+  ✓ [форма] неполная заявка отклоняется с 400

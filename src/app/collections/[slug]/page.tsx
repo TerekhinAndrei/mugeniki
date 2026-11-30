@@ -165,7 +165,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
               rel="noopener noreferrer"
               style={{ color: "#fff", textDecoration: "underline", textUnderlineOffset: 4, fontSize: "0.85rem" }}
             >
-              {p.maker} — the workshop&apos;s own shop →
+              {p.maker} — the workshop&apos;s own page →
             </a>
           </p>
           <Related

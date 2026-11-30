@@ -100,7 +100,7 @@ export default function MakersPage() {
         <PageSection tone="dark" label="Related">
           <Related
             items={[
-              { href: "/collections", label: "The collection", note: "Pieces in stock and made to order." },
+              { href: "/collections", label: "The collection", note: "Pieces made to order by the workshops." },
               { href: "/wholesale", label: "Wholesale", note: "Volumes, quotation and lead times." },
               { href: "/crafts", label: "Techniques", note: "The three crafts we source most." },
             ]}

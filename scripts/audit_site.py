@@ -28,7 +28,7 @@ def audit(u):
     out["canon"] = out["canon"].group(1) if out["canon"] else ""
     raw = re.findall(r'<img[^>]+src="([^"]+)"', h)
     out["imgs"] = [htmllib.unescape(x) for x in raw]
-    out["links"] = set(re.findall(r'href="(/[^"#]*)"', h))
+    out["links"] = sorted(set(re.findall(r'href="(/[^"#]*)"', h)))
     out["text"] = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", h))
     out["noindex"] = bool(re.search(r'noindex', h))
     return u, out
@@ -57,7 +57,7 @@ print("\n== одинаковые title ==", dup or "нет")
 # 4. битые внутренние ссылки
 all_links = set()
 for d in res.values():
-    all_links |= d["links"]
+    all_links |= set(d["links"])
 missing = sorted(l for l in all_links if l not in {urlparse(u).path for u in res})
 print("\n== ссылки вне sitemap ==", len(missing))
 def probe(p):

@@ -1,0 +1,14 @@
+sitemap: 55 адресов, ответ 200
+
+== НЕ 200 == нет
+
+== одинаковые title == нет
+
+== ссылки вне sitemap == 7
+
+== картинок: 41 | битых: 3
+   /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1441984904996-e0b6ba687e04%3Fw%3D900%26q%3D75&w=3840&q=75 404
+   /_next/image?url=https%3A%2F%2Fimages.unsplash.com%2Fphoto-1600880292203-757bb62b4baf%3Fw%3D900%26q%3D75&w=3840&q=75 404
+   https://rankcaster.ai/badge-light.svg 0
+
+сохранено cache/scratch/audit.json
