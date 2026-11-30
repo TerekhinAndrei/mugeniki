@@ -8,7 +8,7 @@ import PageSection, { Prose, FactGrid } from "@/components/PageSection";
 import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 import Image from "next/image";
-import { products, getProduct, formatYen } from "@/data/products";
+import { products, getProduct } from "@/data/products";
 import { getPhoto } from "@/lib/photos";
 import { CurrencySwitch, Price } from "@/components/Currency";
 import { RATE_DATE } from "@/lib/currency";
@@ -187,7 +187,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     <h3 className="card-title" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.15rem", fontWeight: 500 }}>
                       {o.name}
                     </h3>
-                    <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: ".4rem" }}>{formatYen(o.priceJpy)}</p>
+                    <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: ".4rem" }}><Price jpy={o.priceJpy} size="0.85rem" mutedColor="var(--muted)" /></p>
                   </div>
                 </Link>
               ))}
