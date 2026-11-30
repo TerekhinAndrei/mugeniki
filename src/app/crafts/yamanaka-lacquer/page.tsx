@@ -60,6 +60,14 @@ export default function YamanakaPage() {
           </Callout>
         </PageSection>
 
+        <PageSection label="In the collection">
+          <Prose
+            paragraphs={[
+              "The lacquer in the catalogue comes from Wajima, on the Noto peninsula of the same prefecture: 田谷漆器店 (Taya Shikkiten), a Wajima-nuri house. Yamanaka and Wajima share the urushi craft and the prefecture, not the technique — Yamanaka turns the wood on a lathe, Wajima builds up layers of lacquer over a wooden or cloth base and grinds them back.",
+            ]}
+          />
+        </PageSection>
+
         <PageSection tone="dark" label="Related">
           <Related
             items={[

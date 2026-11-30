@@ -7,17 +7,20 @@ import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 
 export const metadata: Metadata = {
-  title: "The Workshops — Arita, Kyoto, Yamanaka and Seki",
+  title: "The Workshops — Arita, Yokkaichi, Kyoto, Wajima, Bizen, Tobe and Seki",
   description:
-    "The Japanese workshops behind the first collections: Arita porcelain, Kyoto tableware, Yamanaka lacquer and Seki blades. Names shared on request, with each workshop's agreement.",
+    "The nine Japanese workshops behind the first collection, in seven places: Arita porcelain, Banko stoneware in Yokkaichi, Kyoto tableware, Wajima lacquer, Bizen ware, Tobe porcelain and Seki blades.",
   alternates: { canonical: "/makers" },
 };
 
 const coverage = [
-  { region: "Arita, Saga", technique: "Porcelain", count: "2 workshops", makes: "Donburi, plates, mugs, soba cups" },
-  { region: "Kyoto", technique: "Kyō-yaki ceramics", count: "2 workshops", makes: "Tea bowls, hotel tableware, mizusashi" },
-  { region: "Yamanaka, Ishikawa", technique: "Lacquerware", count: "2 workshops", makes: "Bowls, trays, sake vessels" },
-  { region: "Seki, Gifu", technique: "Blades and scissors", count: "1 workshop", makes: "Kitchen knives, engraved gift runs" },
+  { region: "Arita, Saga", technique: "Porcelain", count: "1 workshop", makes: "Donburi, plates, mugs, soba cups, gift sets" },
+  { region: "Yokkaichi, Mie", technique: "Banko stoneware and rice pots", count: "3 workshops", makes: "Donabe, rice pots, teapots, ohitsu, tableware" },
+  { region: "Kyoto, Higashiyama", technique: "Kyō-yaki ceramics", count: "1 workshop", makes: "Tea bowls, mizusashi, hotel tableware" },
+  { region: "Wajima, Ishikawa", technique: "Wajima-nuri lacquerware", count: "1 workshop", makes: "Soup bowls, spoons, deep bowls" },
+  { region: "Bizen, Okayama", technique: "Bizen-yaki stoneware", count: "1 workshop", makes: "Guinomi, plates, spoons" },
+  { region: "Tobe, Ehime", technique: "Tobe-yaki porcelain", count: "1 workshop", makes: "Mugs in regional patterns" },
+  { region: "Seki, Gifu", technique: "Blades and scissors", count: "1 workshop", makes: "Kitchen knives, scissors, engraved gift runs" },
 ];
 
 export default function MakersPage() {
@@ -27,8 +30,8 @@ export default function MakersPage() {
       <main>
         <PageHero
           label="Workshops"
-          title="Arita, Kyoto, Yamanaka, Seki"
-          lead="Seven workshops sit behind the first collections: porcelain kilns of five to twenty people, two lacquer workshops, a blade maker. Their names are shared with you on request, once the workshop has agreed."
+          title="Nine workshops, seven places"
+          lead="Nine workshops sit behind the first collection: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters and a blade maker in Seki. Every card names its workshop where the workshop has agreed to be named; no contact detail is published here."
         />
 
         <PageSection label="Coverage" title="Who makes what, and where">
@@ -69,12 +72,12 @@ export default function MakersPage() {
           </div>
         </PageSection>
 
-        <PageSection tone="dark" label="Names" title="Shared with you, not published">
+        <PageSection tone="dark" label="Names" title="Named on the card, reachable through us">
           <Prose
             dark
             paragraphs={[
-              "A workshop's name and address belong to the workshop. We ask before we print them, and until that answer comes, a card describes the region and the technique and the name goes to you privately — in the quotation, with photographs of the actual work.",
-              "In practice this takes one conversation. Tell us the category you are buying and we will name the workshops that fit, with their capacity and their export position.",
+              "A workshop's name, address and telephone belong to the workshop. Where a workshop has agreed, its name stands on every card, in Japanese and in Latin script. Contact details are never published: an enquiry reaches the workshop through us, so the first conversation is ours to carry in Japanese.",
+              "Where a workshop has not yet answered, the card describes the region and the technique instead, and the name comes to you with the quotation, along with photographs of the actual work.",
             ]}
           />
         </PageSection>

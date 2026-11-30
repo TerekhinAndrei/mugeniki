@@ -9,7 +9,7 @@ import SectionContact from "@/components/SectionContact";
 export const metadata: Metadata = {
   title: "Japanese Craft Techniques — Porcelain, Lacquer, Blades",
   description:
-    "Three techniques we source most: Arita porcelain, Yamanaka lacquerware and Seki blades. What each region makes, and what a buyer should ask before ordering.",
+    "The regions behind the collection: Arita porcelain, Wajima lacquerware and Seki blades, with Yamanaka turning as the technique behind much of Japan's lacquer. What each place makes, and what a buyer should ask before ordering.",
   alternates: { canonical: "/crafts" },
 };
 
@@ -24,7 +24,7 @@ export default function CraftsPage() {
           lead="Japan's craft map is not a catalogue. A region specialises, a workshop within that region specialises further — and the differences are exactly what makes the product worth importing."
         />
 
-        <PageSection label="Where we work" title="The techniques we source">
+        <PageSection label="Where we work" title="The regions we source from">
           <Related
             items={[
               {
@@ -34,8 +34,8 @@ export default function CraftsPage() {
               },
               {
                 href: "/crafts/yamanaka-lacquer",
-                label: "Yamanaka lacquerware",
-                note: "Ishikawa prefecture. Turned wood and urushi — bowls, trays, bento boxes.",
+                label: "Lacquerware: Yamanaka and Wajima",
+                note: "Ishikawa prefecture. Turned wood and urushi — bowls, trays, bento boxes; the collection's pieces are Wajima-nuri.",
               },
               {
                 href: "/crafts/seki-blades",
@@ -63,7 +63,7 @@ export default function CraftsPage() {
         <PageSection label="Coverage" title="Where the first collection comes from">
           <Prose
             paragraphs={[
-              "The first collection comes from seven workshops across Arita, Kyoto, Yamanaka and Seki: porcelain kilns of five to twenty people, two lacquer workshops, a blade maker and a workshop that already supplies hotels and patissiers.",
+              "The first collection comes from nine workshops in seven places — Arita, Yokkaichi, Kyoto, Wajima, Bizen, Tobe and Seki: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters, a blade maker and a workshop that already supplies hotels and patissiers.",
               "With each of them we know production capacity, minimum order, lead time, food-contact documentation and whether anyone there answers in English — before we put a piece in front of you.",
             ]}
           />

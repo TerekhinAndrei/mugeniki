@@ -9,7 +9,7 @@ import SectionContact from "@/components/SectionContact";
 export const metadata: Metadata = {
   title: "Japanese Tableware Wholesale — Ceramics, Lacquerware, Blades",
   description:
-    "Wholesale Japanese tableware from named workshops in Arita, Kyoto, Yamanaka and Seki. Verified capacity, EU and US food-contact documentation, export handled.",
+    "Wholesale Japanese tableware from named workshops in Arita, Yokkaichi, Kyoto, Wajima, Bizen and Seki. Verified capacity, EU and US food-contact documentation, export handled.",
   alternates: { canonical: "/wholesale" },
 };
 
@@ -21,14 +21,14 @@ export default function WholesalePage() {
         <PageHero
           label="Wholesale"
           title="Japanese tableware, wholesale, from workshops we can name"
-          lead="Ceramics, lacquerware and blades sourced directly from manufacturers in Arita, Kyoto, Yamanaka and Seki — with production, compliance and export coordinated from Japan."
+          lead="Ceramics, lacquerware and blades sourced directly from manufacturers in Arita, Yokkaichi, Kyoto, Wajima, Bizen, Tobe and Seki — with production, compliance and export coordinated from Japan."
         />
 
         <PageSection label="The problem" title="Three or four layers between you and the kiln">
           <Prose
             paragraphs={[
               "Most Japanese tableware sold in Europe arrives through trading houses. By the time a plate reaches a hotel in Berlin, nobody in the chain can answer two questions that matter: who made it, and what happens if you need six hundred more of the same in April.",
-              "We work the other way. Mugeniki deals with the workshop directly — the kiln in Arita, the turner in Yamanaka, the blade smith in Seki — and coordinates the parts a small maker cannot do alone: documentation, testing, packing, and the conversation with your buying team.",
+              "We work the other way. Mugeniki deals with the workshop directly — the kiln in Arita, the lacquer house in Wajima, the blade smith in Seki — and coordinates the parts a small maker cannot do alone: documentation, testing, packing, and the conversation with your buying team.",
               "Not every workshop exports. Most of these have never shipped abroad, and a few prefer not to. You hear which is which before you build a collection on one.",
             ]}
           />
