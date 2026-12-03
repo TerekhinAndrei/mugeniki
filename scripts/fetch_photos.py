@@ -46,9 +46,9 @@ WANTED = [
     ("taya-saigetsu-deep-bowl", "Japanese lacquer bowl urushi", ["bowl", "lacquer"]),
     ("baizan-jimoto-mug", "Japanese mug cup ceramic", ["mug", "cup"]),
     ("baizan-karakusa-mug", "Japanese mug porcelain", ["mug", "cup"]),
-    ("toa-kitchen-shears", "scissors cutting kitchen", ["scissors"]),
-    ("toa-washou-scissors", "scissors hairdressing", ["scissors"]),
-    ("toa-kitchen-scissors-tdk-9", "scissors Japanese craft", ["scissors"]),
+    ("toa-kitchen-shears", "shears tailors scissors", ["shears", "scissors"]),
+    ("toa-washou-scissors", "scissors Edo period Japan", ["scissors"]),
+    ("toa-kitchen-scissors-tdk-9", "scissors museum Japan metal", ["scissors"]),
     ("toa-santoku-aus8", "Japanese santoku knife", ["knife", "santoku"]),
 ]
 
