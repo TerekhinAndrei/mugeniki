@@ -244,7 +244,7 @@ def check_counts(prods, photos):
     claims = [
         (th, r"(\d+) pieces from (\d+) workshops", (len(prods), len(makers)), "главная: позиции/мастерские"),
         (tc, r"(\d+) pieces from (\d+) workshops across (\d+) places", (len(prods), len(makers), len(places)), "каталог: позиции/мастерские/города"),
-        (tm, r"(Nine|(\d+)) workshops", (9,), "мастерские: девять"),
+        (tm, r"(\d+) workshops, (\d+) places", (len(prods) and len({(p["maker"], p["region"]) for p in prods}), len(places)), "мастерские: число мастерских и мест"),
     ]
     for text, pat, expect, label in claims:
         m = re.search(pat, text, re.I)
@@ -263,7 +263,7 @@ def check_counts(prods, photos):
     if set(rows) != places:
         fail("согласованность", "/makers: регионы не совпадают с данными", f"{sorted(set(rows))} vs {sorted(places)}")
     else:
-        ok("согласованность", "/makers: все семь регионов на месте")
+        ok("согласованность", f"/makers: все {len(places)} регионов на месте")
 
 
 # ---------------------------------------------------------------- 4. устаревшие фразы

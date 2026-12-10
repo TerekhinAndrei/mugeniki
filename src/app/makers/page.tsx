@@ -7,16 +7,15 @@ import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 
 export const metadata: Metadata = {
-  title: "The Workshops — Arita, Yokkaichi, Kyoto, Wajima, Bizen, Tobe and Seki",
+  title: "The Workshops — Arita, Yokkaichi, Wajima, Bizen, Tobe and Seki",
   description:
-    "The nine Japanese workshops behind the first collection, in seven places: Arita porcelain, Banko stoneware in Yokkaichi, Kyoto tableware, Wajima lacquer, Bizen ware, Tobe porcelain and Seki blades.",
+    "The eight Japanese workshops behind the first collection, in six places: Arita porcelain, Banko stoneware in Yokkaichi, Wajima lacquer, Bizen ware, Tobe porcelain and Seki blades.",
   alternates: { canonical: "/makers" },
 };
 
 const coverage = [
   { region: "Arita, Saga", technique: "Porcelain", count: "1 workshop", makes: "Donburi, plates, mugs, soba cups, gift sets" },
   { region: "Yokkaichi, Mie", technique: "Banko stoneware and rice pots", count: "3 workshops", makes: "Donabe, rice pots, teapots, ohitsu, tableware" },
-  { region: "Kyoto, Higashiyama", technique: "Kyō-yaki ceramics", count: "1 workshop", makes: "Tea bowls, mizusashi, hotel tableware" },
   { region: "Wajima, Ishikawa", technique: "Wajima-nuri lacquerware", count: "1 workshop", makes: "Soup bowls, spoons, deep bowls" },
   { region: "Bizen, Okayama", technique: "Bizen-yaki stoneware", count: "1 workshop", makes: "Guinomi, plates, spoons" },
   { region: "Tobe, Ehime", technique: "Tobe-yaki porcelain", count: "1 workshop", makes: "Mugs in regional patterns" },
@@ -30,8 +29,8 @@ export default function MakersPage() {
       <main>
         <PageHero
           label="Workshops"
-          title="Nine workshops, seven places"
-          lead="Nine workshops sit behind the first collection: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters and a blade maker in Seki. Every card names its workshop where the workshop has agreed to be named; no contact detail is published here."
+          title="Eight workshops, six places"
+          lead="Eight workshops sit behind the first collection: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters and a blade maker in Seki. Every card names its workshop where the workshop has agreed to be named; no contact detail is published here."
         />
 
         <PageSection label="Coverage" title="Who makes what, and where">

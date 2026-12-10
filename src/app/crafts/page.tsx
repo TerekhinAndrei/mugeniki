@@ -63,7 +63,7 @@ export default function CraftsPage() {
         <PageSection label="Coverage" title="Where the first collection comes from">
           <Prose
             paragraphs={[
-              "The first collection comes from nine workshops in seven places — Arita, Yokkaichi, Kyoto, Wajima, Bizen, Tobe and Seki: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters, a blade maker and a workshop that already supplies hotels and patissiers.",
+              "The first collection comes from eight workshops in six places — Arita, Yokkaichi, Wajima, Bizen, Tobe and Seki: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters and a blade maker in Seki.",
               "With each of them we know production capacity, minimum order, lead time, food-contact documentation and whether anyone there answers in English — before we put a piece in front of you.",
             ]}
           />

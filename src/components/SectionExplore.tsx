@@ -36,7 +36,7 @@ export default function SectionExplore() {
               { href: "/engraving", label: "Engraved gifts", note: "Corporate programmes from fifty pieces, made in Seki." },
               { href: "/restoration", label: "Restoration", note: "Repair by the workshops that made the piece." },
               { href: "/crafts", label: "Craft regions", note: "Arita, Yamanaka and Seki — what each place actually makes." },
-              { href: "/makers", label: "Maker index", note: "Arita, Yokkaichi, Kyoto, Wajima, Bizen, Tobe, Seki — who makes what." },
+              { href: "/makers", label: "Maker index", note: "Arita, Yokkaichi, Wajima, Bizen, Tobe, Seki — who makes what." },
             ]}
           />
         </RevealWrapper>
