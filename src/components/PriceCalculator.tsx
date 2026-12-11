@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { pricing } from "@/data/products";
 
 type Row = { q: number; unit: number };
 
@@ -14,6 +13,8 @@ export default function PriceCalculator({
   initialQty,
   initialUnit,
   initialLadder,
+  fx,
+  fxDate,
 }: {
   slug: string;
   note: string | null;
@@ -21,6 +22,8 @@ export default function PriceCalculator({
   initialQty: number;
   initialUnit: number;
   initialLadder: Row[];
+  fx: number;
+  fxDate: string;
 }) {
   const [qty, setQty] = useState(initialQty);
   const [unit, setUnit] = useState(initialUnit);
@@ -148,7 +151,7 @@ export default function PriceCalculator({
       </table>
 
       <p style={{ fontSize: "0.78rem", color: "var(--muted)", marginTop: ".7rem", lineHeight: 1.7 }}>
-        Price in euro, ex-works Japan, at the yen rate of {pricing.fx} ¥/€ (ECB, {pricing.fxDate}). It covers the
+        Price in euro, ex-works Japan, at the yen rate of {fx} ¥/€ (ECB, {fxDate}). It covers the
         workshop&apos;s own price, sea freight, packing, breakage and finance. Duty is 0 % under the EU–Japan
         agreement with a statement of origin on the invoice. Payment in advance, 2–3 months from order; the buyer is
         the importer of record in the EU. Freight falls with volume: at one piece the whole batch cost sits on that

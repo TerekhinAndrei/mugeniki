@@ -10,7 +10,7 @@ import { ladderFor, unitFor } from "@/lib/pricing";
 import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 import Image from "next/image";
-import { products, getProduct, type Product } from "@/data/products";
+import { pricing, products, getProduct, type Product } from "@/data/products";
 import { getPhoto } from "@/lib/photos";
 import { CurrencySwitch, OurPrice } from "@/components/Currency";
 import { getRates } from "@/lib/rates";
@@ -165,6 +165,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   initialQty={250}
                   initialUnit={unitFor({ exw: p.exwEur, vol: p.vol }, 250)}
                   initialLadder={ladderFor({ exw: p.exwEur, vol: p.vol })}
+                  fx={pricing.fx}
+                  fxDate={pricing.fxDate}
                 />
               ) : (
                 <p style={{ marginTop: "1.25rem", fontSize: "0.9rem", color: "var(--muted)", lineHeight: 1.7 }}>
