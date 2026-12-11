@@ -5,7 +5,8 @@ import { pricing } from "@/data/products";
 
 type Single = { status: string; minQty: number | null; note: string } | null;
 
-const QUICK = [1, 10, 50, 250, 1000];
+const QUICK = [1, 10, 50, 100, 250, 500, 1000];
+const LADDER = [1, 10, 50, 100, 250, 500, 1000];
 
 const singleLine = (single: Single, minOrder: number | null): string => {
   const s = single?.status;
@@ -40,7 +41,7 @@ export default function PriceCalculator({
       unit,
       total: unit * qty,
       landed: landedAt(qty),
-      ladder: [1, 10, 50, 100, 250, 500, 1000].map((q) => ({
+      ladder: LADDER.map((q) => ({
         q,
         unit: landedAt(q) * pricing.margin,
       })),
@@ -69,7 +70,7 @@ export default function PriceCalculator({
         <span style={{ fontSize: "0.85rem", color: "var(--muted)", fontFamily: "inherit" }}> per piece</span>
       </p>
       <p style={{ fontSize: "0.85rem", color: "var(--muted)", margin: ".2rem 0 0" }}>
-        {qty.toLocaleString("en-US")} pieces — {eur(calc.total)} in total, delivered ex-works Japan
+        {qty.toLocaleString("en-US")} {qty === 1 ? "piece" : "pieces"} — {eur(calc.total)} in total, delivered ex-works Japan
       </p>
 
       <div style={{ marginTop: "1rem" }}>
