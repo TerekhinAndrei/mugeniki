@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CURRENCIES, Currency, formatJpy, formatMoney, fromJpy } from "@/lib/currency";
+import { CURRENCIES, Currency, formatJpy, formatMoney, fromEur, fromJpy } from "@/lib/currency";
 import { FALLBACK_RATES, type Rates } from "@/lib/rates";
 
 const KEY = "mugeniki-currency";
@@ -68,6 +68,30 @@ export function Price({
   );
 }
 
+/** Наша цена в валюте витрины: считается в евро, пересчёт по курсу ЕЦБ */
+export function OurPrice({
+  eur,
+  rates = FALLBACK_RATES,
+  size = "1.05rem",
+  mutedColor = "rgba(255,255,255,.55)",
+}: {
+  eur: number;
+  rates?: Rates;
+  size?: string;
+  mutedColor?: string;
+}) {
+  const currency = useCurrency();
+  const shown = formatMoney(fromEur(eur, currency, rates), currency);
+  return (
+    <span style={{ display: "inline-flex", alignItems: "baseline", gap: ".5rem", flexWrap: "wrap" }}>
+      <span style={{ fontSize: size }}>{shown}</span>
+      {currency !== "EUR" && (
+        <span style={{ fontSize: "0.68rem", color: mutedColor }}>{formatMoney(eur, "EUR")}</span>
+      )}
+    </span>
+  );
+}
+
 /** Переключатель валюты витрины */
 export function CurrencySwitch({ dark = false, rates = FALLBACK_RATES }: { dark?: boolean; rates?: Rates }) {
   const currency = useCurrency();
@@ -81,7 +105,7 @@ export function CurrencySwitch({ dark = false, rates = FALLBACK_RATES }: { dark?
           type="button"
           onClick={() => setCurrency(c)}
           aria-pressed={currency === c}
-          title={`Prices shown in ${c}, converted from yen at the European Central Bank rate of ${rates.date}`}
+          title={`Prices shown in ${c}, converted from euro at the European Central Bank rate of ${rates.date}`}
           style={{
             fontFamily: "var(--font-archivo), system-ui, sans-serif",
             fontSize: "0.62rem",

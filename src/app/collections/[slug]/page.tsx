@@ -10,12 +10,17 @@ import { ladderFor, unitFor } from "@/lib/pricing";
 import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 import Image from "next/image";
-import { products, getProduct } from "@/data/products";
+import { products, getProduct, type Product } from "@/data/products";
 import { getPhoto } from "@/lib/photos";
-import { CurrencySwitch, Price } from "@/components/Currency";
+import { CurrencySwitch, OurPrice } from "@/components/Currency";
 import { getRates } from "@/lib/rates";
 
 export const revalidate = 3600; // курс ЕЦБ обновляется сам, раз в час
+
+/** Наша цена за штуку, которую можно показывать: только там, где мастерская дала цифру. */
+function ourPrice(p: { confirmed: boolean; wholesale: Product["wholesale"] }): number | null {
+  return p.confirmed && p.wholesale && p.wholesale.at250 != null ? p.wholesale.at250 : null;
+}
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -43,6 +48,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const rates = await getRates();
 
   const others = products.filter((x) => x.slug !== p.slug && x.category === p.category).slice(0, 3);
+  const ours = ourPrice(p);
 
   return (
     <>
@@ -61,18 +67,18 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             manufacturer: { "@type": "Organization", name: p.maker },
             countryOfOrigin: "JP",
             material: p.technique,
-            offers: {
-              "@type": "Offer",
-              priceCurrency: "JPY",
-              price: p.priceJpy ?? undefined,
-              availability:
-                p.priceJpy !== null
-                  ? "https://schema.org/InStock"
-                  : "https://schema.org/PreOrder",
-              url: `https://mugeneki.com/collections/${p.slug}`,
-              seller: { "@type": "Organization", name: p.maker },
-              priceValidUntil: undefined,
-            },
+            offers:
+              ours != null
+                ? {
+                    "@type": "Offer",
+                    priceCurrency: "EUR",
+                    price: ours,
+                    availability: "https://schema.org/InStock",
+                    url: `https://mugeneki.com/collections/${p.slug}`,
+                    seller: { "@type": "Organization", name: "Mugeniki" },
+                    eligibleQuantity: { "@type": "QuantitativeValue", minValue: 1, unitText: "piece" },
+                  }
+                : undefined,
           }),
         }}
       />
@@ -108,13 +114,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     </div>
                     <p style={{ fontSize: "0.72rem", color: "var(--muted)", marginTop: "0.75rem", lineHeight: 1.6 }}>
                       {photo.kind === "maker" ? (
-                        <>
-                          Photograph of this piece, {photo.artist},{" "}
-                          <a href={photo.page} target="_blank" rel="noopener noreferrer" style={{ color: "var(--dark)", textDecoration: "underline" }}>
-                            from the workshop&apos;s own shop
-                          </a>
-                          . Used with credit.
-                        </>
+                        <>Photograph of this piece by the workshop{photo.artist ? `, ${photo.artist}` : ""}. Used with credit.</>
                       ) : (
                         <>
                           Archive photograph of comparable ware. Photo {photo.artist}, {photo.license},{" "}
@@ -137,16 +137,19 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   { label: "Technique", value: p.technique },
                   { label: "Size", value: p.size },
                   {
-                    label: (p.priceNote ?? "").startsWith("EXW")
-                      ? "Price in Japan, ex-works"
-                      : "Price in Japan",
-                    value: <Price jpy={p.priceJpy} rates={rates} size="0.95rem" mutedColor="var(--muted)" />,
+                    label: ours != null ? "Our price, 250 pieces" : "Our price",
+                    value:
+                      ours != null ? (
+                        <OurPrice eur={ours} rates={rates} size="0.95rem" mutedColor="var(--muted)" />
+                      ) : (
+                        (p.exwEur != null ? "On request — no export price from the workshop yet" : "On request — the workshop names no price")
+                      ),
                   },
                   { label: "Availability and export", value: p.exportStatus },
                 ]}
               />
               <p style={{ marginTop: "1rem", fontSize: "0.8rem", color: "var(--muted)", lineHeight: 1.7 }}>
-                The yen figure is the workshop's own price in Japan, tax included. The other currency is a conversion at the
+                Our price is in euro, ex-works Japan, at the quantity you choose. The other currency is a conversion at the
                 European Central Bank rate of {rates.date} — not a local price.{" "}
                 <CurrencySwitch rates={rates} />
               </p>
@@ -176,15 +179,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         <PageSection label="The workshop" title={p.maker} tone="dark">
           <Prose dark paragraphs={[p.notes]} />
-          <p style={{ marginTop: "1rem" }}>
-            <a
-              href={p.source}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: "#fff", textDecoration: "underline", textUnderlineOffset: 4, fontSize: "0.85rem" }}
-            >
-              {p.maker} — the workshop&apos;s own page →
-            </a>
+          <p style={{ marginTop: "1rem", fontSize: "0.85rem", color: "rgba(255,255,255,.7)", lineHeight: 1.7 }}>
+            Workshop details and trade terms are on file with us and checked as of {p.checked} — {p.sourceLabel}.
+            We do not point buyers at a workshop&apos;s own counter: the price, the packing and the papers come from us.
           </p>
           <Related
             items={[
@@ -208,7 +205,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                     <h3 className="card-title" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.15rem", fontWeight: 500 }}>
                       {o.name}
                     </h3>
-                    <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: ".4rem" }}><Price jpy={o.priceJpy} rates={rates} size="0.85rem" mutedColor="var(--muted)" /></p>
+                    <p style={{ fontSize: "0.85rem", color: "var(--muted)", marginTop: ".4rem" }}>
+                      {ourPrice(o) != null ? (
+                        <OurPrice eur={ourPrice(o)!} rates={rates} size="0.85rem" mutedColor="var(--muted)" />
+                      ) : (
+                        o.exwEur != null ? "Wholesale on request" : "Price on request"
+                      )}
+                    </p>
                   </div>
                 </Link>
               ))}

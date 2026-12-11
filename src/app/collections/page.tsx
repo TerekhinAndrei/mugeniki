@@ -17,7 +17,7 @@ const placeCount = new Set(products.map((p) => p.region)).size;
 export const metadata: Metadata = {
   title: "Catalogue — Japanese Ceramics, Tea Wares, Lacquer and Blades",
   description:
-    `${products.length} pieces from ${makerCount} workshops — ceramics, tea wares, lacquerware and blades, with the workshop's own price where it has given us one. Wholesale terms quoted per order.`,
+    `${products.length} pieces from ${makerCount} workshops — ceramics, tea wares, lacquerware and blades, priced per piece at the quantity you order, ex-works Japan. Wholesale terms quoted per order.`,
   alternates: { canonical: "/collections" },
 };
 
@@ -30,14 +30,14 @@ export default async function CollectionsPage() {
       <main>
         <PageHero
           label="Catalogue"
-          title={`Pieces from ${makerCount} workshops, priced as the workshops price them`}
-          lead={`${products.length} pieces from ${makerCount} workshops across ${placeCount} places — donburi, plates, mugs, tea bowls, lacquerware and blades, with the price on each card in euro, dollars or pounds, converted from the workshop's yen.`}
+          title={`Pieces from ${makerCount} workshops, priced per piece at your quantity`}
+          lead={`${products.length} pieces from ${makerCount} workshops across ${placeCount} places — donburi, plates, mugs, tea bowls, lacquerware and blades, priced in euro at the quantity you order.`}
         />
 
-        <PageSection label="Prices" title="Priced as the workshops price it, shown in your currency">
+        <PageSection label="Prices" title="Our price per piece, decided by the quantity">
           <Prose
             paragraphs={[
-              "Every card shows the price in Japanese yen exactly as the workshop publishes it — what a customer pays in the workshop's own shop, consumption tax included — and, beside it, the same amount in euro, dollars or pounds, converted at the European Central Bank rate of the day. The converted figure is a guide, not a local price: what you pay in your market is agreed per order. Where a workshop has given us its own trade sheet, the card shows that ex-works price instead, and says so — Seki cutlery is the case here.",
+              "Each card shows what you pay per piece at 250 pieces, ex-works Japan, in euro, dollars or pounds, converted at the European Central Bank rate of the day. The number is ours and it holds: the calculator on the card counts any order from one piece upwards, on the ex-works terms the workshop has given us. Where a workshop has not yet named its export price, the card says so and we quote per order — we do not invent a figure to fill the gap.",
               "Wholesale is a separate conversation: ex-works price, minimum order, packing and lead time are quoted for your design, your volume and your market. Pieces marked “price on request” are made to order at a level the workshop prices per commission rather than per item.",
               "Most of the tableware is made to order rather than pulled from a shelf. Allow four to eight weeks from confirmation to a fired batch, longer for a new mould or a new glaze.",
               "Cards carry one of two kinds of photograph, and the credit under each one says which. A workshop photograph is the piece itself, taken from the workshop's own shop and used with its credit, such as “Photo 佐治陶器 (Saji Tōki)”. An archive photograph shows a museum piece from the same tradition: it demonstrates the technique, not the exact item. Where a workshop asks for its name, or a copyright line, under the image, that line is printed there exactly as asked. Where a workshop allows its pictures only in business-to-business material, the photograph is kept for the pack we send under your company name rather than shown in public.",
@@ -56,8 +56,8 @@ export default async function CollectionsPage() {
               category: p.category,
               technique: p.technique,
               swatch: p.swatch,
-              priceJpy: p.priceJpy,
-              priceNote: p.priceNote,
+              at250: p.confirmed && p.wholesale ? p.wholesale.at250 : null,
+              hasBase: p.exwEur != null,
             }))}
             rates={rates}
           />

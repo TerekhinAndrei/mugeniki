@@ -15,6 +15,13 @@ export function fromJpy(jpy: number, currency: Currency, rates: Rates): number {
   return jpy * rates.jpyToGbp;
 }
 
+/** Евро → валюта витрины: наша цена считается в евро, остальное — тот же курс ЕЦБ */
+export function fromEur(eur: number, currency: Currency, rates: Rates): number {
+  if (currency === "EUR") return eur;
+  if (currency === "USD") return eur * (rates.jpyToUsd / rates.jpyToEur);
+  return eur * (rates.jpyToGbp / rates.jpyToEur);
+}
+
 /** Цена как её печатают в каталоге: крупные суммы без копеек, мелкие — с двумя знаками */
 export function formatMoney(value: number, currency: Currency): string {
   const digits = value >= 100 ? 0 : 2;

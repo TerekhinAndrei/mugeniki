@@ -9,7 +9,7 @@ import SectionContact from "@/components/SectionContact";
 export const metadata: Metadata = {
   title: "Japanese Tableware Wholesale — Ceramics, Lacquerware, Blades",
   description:
-    "Wholesale Japanese tableware from named workshops in Arita, Yokkaichi, Wajima, Bizen, Tobe and Seki. Verified capacity, EU and US food-contact documentation, export handled.",
+    "Wholesale Japanese tableware from named workshops in Arita, Yokkaichi, Wajima, Bizen, Tobe and Seki. Production written down, the papers each workshop holds, and export handled with the maker.",
   alternates: { canonical: "/wholesale" },
 };
 
@@ -59,26 +59,53 @@ export default function WholesalePage() {
           />
         </PageSection>
 
+        <PageSection
+          tone="dark"
+          label="Why buy through us"
+          title="What you cannot buy from the workshop directly"
+        >
+          <Prose
+            dark
+            paragraphs={[
+              "You can find a kiln's name. The work is what stands between the name and a delivered order.",
+            ]}
+          />
+          <FactGrid
+            items={[
+              { label: "Small runs", value: "A pilot of a few hundred pieces, grouped from several lines so the workshop takes one order — not four separate small ones. Ask us whether it works for the piece you want." },
+              { label: "One invoice", value: "One company in Europe, one invoice in euro, one shipping document and one person who answers — not a maker, a forwarder and a bank in three languages." },
+              { label: "The Japanese side", value: "Quotations, drawings, packing specs and every change are handled in Japanese with the workshop, on its own paper and its own terms." },
+              { label: "The papers", value: "The tariff code, the export route and the test papers the workshop has, assembled for your market before you commit — and a plain answer where a paper does not exist." },
+              { label: "The maker's name", value: "Your collection carries the workshop's name where the workshop allows it, from its own firing — not a trading house's stock of unknown origin." },
+            ]}
+          />
+          <Prose
+            dark
+            paragraphs={[
+              "Two limits, said plainly: the importer into the EU is you, not us — we hold no responsible person under GPSR and we do not sell DDP; and we quote a figure only where a workshop has given us one.",
+            ]}
+          />
+        </PageSection>
+
         <PageSection label="Landed cost" title="How a landed price is built">
           <Prose
             paragraphs={[
-              "An ex-works price in Japan is not the price you pay. Between the workshop's door and your warehouse sit five costs, and every one of them is quotable before you commit.",
+              "An ex-works price in Japan is not the price you pay. Between the workshop's door and your warehouse sit five costs. We name them on every quotation and build them on the maker's own carton and terms — no rule of thumb, no padded line.",
             ]}
           />
           <FactGrid
             items={[
               { label: "Ex-works", value: "The workshop's own price per piece, packing materials included." },
-              { label: "Freight", value: "Sea freight by volume — around €180 per m³ on the routes we use, about 45 days door to door." },
-              { label: "Handling", value: "Origin and destination charges, roughly €800 a shipment, spread across the pieces in it." },
-              { label: "Packing", value: "Branded box and Japanese paper, around €2.20 a piece; pallets quoted separately." },
-              { label: "Risk and money", value: "Two per cent breakage on ceramics and a financing line of one and a half per cent." },
+              { label: "Freight", value: "Sea freight by volume on the routes we use, about 45 days door to door, quoted from the maker's own carton." },
+              { label: "Handling", value: "Origin and destination charges per shipment, spread across the pieces in it." },
+              { label: "Packing", value: "Branded box and Japanese paper, quoted per piece; pallets separately." },
+              { label: "Risk and money", value: "A breakage allowance on ceramics and a financing line — both shown on the quotation." },
               { label: "Duty", value: "Zero today for ceramics and cutlery entering the EU; we verify the tariff code before the first shipment." },
             ]}
           />
           <Prose
             paragraphs={[
-              "One example we can show, because the maker quoted it to us: a kitchen shears from Seki at ¥1,800 ex-works lands near €14 a piece at six hundred pieces, wholesale sits around €23, and the European shelf is near €46.",
-              "That freight line now rests on a real carton rather than an estimate — the Seki maker's own figures of 25.11.2026 are 100 kitchen shears to a carton of 61 × 29 × 34 cm at 18 kg, or 60 santoku knives to a carton of 45 × 43 × 40 cm at 20 kg. Sea freight comes to about eleven cents a piece for the shears and twenty-three for the knife, which is why a pilot at three hundred pieces costs almost the same per piece as a run of a thousand.",
+              "The build for your order goes out with the quotation, line by line: the maker's ex-works figure, the freight for your volume, the packing you choose and the duty. We do not publish a worked example with a maker's own trade price in it — that price belongs to the workshop, and it is not ours to put on the internet.",
               "A few of the workshops in the catalogue have given us trade terms. The rest price per design, and we say so on the quotation instead of estimating a number for you.",
             ]}
           />

@@ -5,14 +5,19 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Product } from "@/data/products";
 import { getPhoto, photoLine } from "@/lib/photos";
-import { CurrencySwitch, Price } from "@/components/Currency";
+import { CurrencySwitch, OurPrice } from "@/components/Currency";
 import { FALLBACK_RATES, type Rates } from "@/lib/rates";
 
 /** Только те поля, что видит посетитель: себестоимость и заметки мастерских на клиент не уходят. */
 export type GridProduct = Pick<
   Product,
-  "slug" | "name" | "nameJa" | "makerJa" | "region" | "category" | "technique" | "swatch" | "priceJpy" | "priceNote"
->;
+  "slug" | "name" | "nameJa" | "makerJa" | "region" | "category" | "technique" | "swatch"
+> & {
+  /** Наша цена за штуку на 250 штуках; null — цену не показываем. */
+  at250: number | null;
+  /** Есть ли у мастерской база цены: true — «по запросу», false — «цена по запросу». */
+  hasBase: boolean;
+};
 
 function ProductImage({
   slug,
@@ -140,13 +145,15 @@ export default function CatalogueGrid({ products, rates = FALLBACK_RATES }: { pr
                   {p.nameJa} · {p.makerJa}
                 </p>
                 <p style={{ fontSize: "0.92rem", marginTop: "auto", color: "rgba(255,255,255,.92)" }}>
-                  <Price jpy={p.priceJpy} rates={rates} />
+                  {p.at250 != null ? (
+                    <OurPrice eur={p.at250} rates={rates} />
+                  ) : (
+                    <span style={{ fontSize: "1.02rem" }}>
+                      {p.hasBase ? "Wholesale on request" : "Price on request"}
+                    </span>
+                  )}
                   <span style={{ fontSize: "0.68rem", color: "rgba(255,255,255,.55)", marginLeft: ".5rem" }}>
-                    {p.priceJpy !== null
-                      ? (p.priceNote ?? "").startsWith("EXW")
-                        ? "EXW Japan"
-                        : "retail in Japan"
-                      : ""}
+                    {p.at250 != null ? "at 250 pieces, ex-works Japan" : ""}
                   </span>
                 </p>
                 {photo && (
