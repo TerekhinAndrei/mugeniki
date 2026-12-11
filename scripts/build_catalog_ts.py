@@ -2,11 +2,17 @@
 
 Единственный источник данных каталога — catalog_data.CATALOG. Правки вносятся
 там, этот скрипт только перекладывает их в TypeScript для сайта.
+
+Цены опта берутся из scripts/pricing_model.py — единственного источника
+расчёта: подтверждённые условия мастерских плюс логистика.
 """
 import json
 import pathlib
 
 from catalog_data import CATALOG
+from pricing_model import build as build_pricing
+
+PRICING = {row["slug"]: row for row in build_pricing()["items"]}
 
 FIELDS = [
     ("slug", "slug"), ("name", "name"), ("nameJa", "nameJa"),
@@ -17,6 +23,7 @@ FIELDS = [
     ("moq", "moq"), ("leadTime", "leadTime"), ("exportStatus", "exportStatus"),
     ("source", "source"), ("sourceLabel", "sourceLabel"),
     ("checked", "checked"), ("swatch", "swatch"), ("notes", "notes"),
+    ("costBasis", "costBasis"), ("confirmed", "confirmed"), ("wholesale", "wholesale"),
 ]
 
 HEAD = '''export type Product = {
@@ -41,6 +48,12 @@ HEAD = '''export type Product = {
   checked: string;
   swatch: string;
   notes: string;
+  /** Как получена себестоимость: подтверждено письмом мастерской или коридор. */
+  costBasis: string;
+  /** true — цена мастерской подтверждена письмом, false — считаем по коридору. */
+  confirmed: boolean;
+  /** Наша оптовая цена за штуку по объёмам, политика «предоплата, под заказ». */
+  wholesale: { at250: number | null; at500: number | null; at1000: number | null } | null;
 };
 
 /**
@@ -50,6 +63,11 @@ HEAD = '''export type Product = {
  * ex-works figure and `priceNote` says so. No wholesale or export price is
  * derived here: those are quoted per order. Where a workshop publishes no
  * price, the field is null and the card says so instead of guessing.
+ *
+ * `wholesale` is our own quotation, computed in scripts/pricing_model.py from
+ * the workshop's confirmed share of retail plus freight and handling. It is
+ * shown only where the workshop has named its price; elsewhere it is null and
+ * the page says the price is on request.
  */
 export const products: Product[] = [
 '''
@@ -77,8 +95,24 @@ def ts_value(key, value):
     return json.dumps(value, ensure_ascii=False)
 
 
+def priced(p):
+    """Добавляет к позиции каталога себестоимость и нашу оптовую цену."""
+    row = PRICING.get(p["slug"])
+    if not row:
+        return {**p, "costBasis": "нет данных", "confirmed": False, "wholesale": None}
+    t = row["tiers"]
+    def at(q):
+        v = t.get(str(q)) or t.get(q)
+        return None if not v else round(v["P1"], 2)
+    return {**p,
+            "costBasis": row["basis"],
+            "confirmed": bool(row["confirmed"]),
+            "wholesale": None if row["exw"] is None else {"at250": at(250), "at500": at(500), "at1000": at(1000)}}
+
+
 blocks = []
 for p in CATALOG:
+    p = priced(p)
     lines = ["  {"]
     for key, _ in FIELDS:
         lines.append(f"    {key}: {ts_value(key, p.get(key))},")

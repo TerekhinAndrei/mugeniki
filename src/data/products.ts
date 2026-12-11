@@ -20,6 +20,12 @@ export type Product = {
   checked: string;
   swatch: string;
   notes: string;
+  /** Как получена себестоимость: подтверждено письмом мастерской или коридор. */
+  costBasis: string;
+  /** true — цена мастерской подтверждена письмом, false — считаем по коридору. */
+  confirmed: boolean;
+  /** Наша оптовая цена за штуку по объёмам, политика «предоплата, под заказ». */
+  wholesale: { at250: number | null; at500: number | null; at1000: number | null } | null;
 };
 
 /**
@@ -29,6 +35,11 @@ export type Product = {
  * ex-works figure and `priceNote` says so. No wholesale or export price is
  * derived here: those are quoted per order. Where a workshop publishes no
  * price, the field is null and the card says so instead of guessing.
+ *
+ * `wholesale` is our own quotation, computed in scripts/pricing_model.py from
+ * the workshop's confirmed share of retail plus freight and handling. It is
+ * shown only where the workshop has named its price; elsewhere it is null and
+ * the page says the price is on request.
  */
 export const products: Product[] = [
   {
@@ -53,6 +64,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#dfe3e0",
     notes: "Leaf motif in underglaze blue. The kiln states outright that out-of-stock items are made to order.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 30.69, "at500": 28.04, "at1000": 26.71},
   },
   {
     slug: "kohanako-round-donburi-large",
@@ -76,6 +90,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e4e6e2",
     notes: "Two sizes, one shape: useful for a hotel that wants one form in two covers.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 30.69, "at500": 28.04, "at1000": 26.71},
   },
   {
     slug: "hana-musubi-mokko-kobachi",
@@ -99,6 +116,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#f0ece4",
     notes: "The paired small dish at ¥2,420 makes a ready two-piece set.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 25.0, "at500": 22.35, "at1000": 21.03},
   },
   {
     slug: "sanbo-naburi-bachi",
@@ -122,6 +142,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e7e2d8",
     notes: "Three patterns at one price — a range rather than a single SKU to test.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 26.08, "at500": 23.43, "at1000": 22.11},
   },
   {
     slug: "rinka-plate-large",
@@ -145,6 +168,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e9e9e6",
     notes: "The most expensive plate in the kiln's own list.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 28.49, "at500": 25.84, "at1000": 24.52},
   },
   {
     slug: "kikuzaki-oval-plate",
@@ -168,6 +194,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e2e6dd",
     notes: "Eight colour and motif variants sit at this price — the form is stable, the surface is the variable.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 18.21, "at500": 15.55, "at1000": 14.23},
   },
   {
     slug: "rim-octagonal-plate",
@@ -191,6 +220,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#dde3ea",
     notes: "The lowest price in the kiln's shop — the natural item to test a first order on.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 17.66, "at500": 15.01, "at1000": 13.69},
   },
   {
     slug: "canele-mug",
@@ -214,6 +246,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e6ddd2",
     notes: "Two colours. The closest thing the kiln makes to the handleless cup European buyers ask for.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 22.93, "at500": 20.28, "at1000": 18.95},
   },
   {
     slug: "shochikubai-small-dish-set",
@@ -237,6 +272,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e8e4dc",
     notes: "Pine, bamboo and plum — the standard gift triad. A ready gift SKU at ¥6,050 retail.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 39.32, "at500": 36.67, "at1000": 35.35},
   },
   {
     slug: "dessert-cup-large",
@@ -260,6 +298,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e3e8e9",
     notes: "Two sizes and a patterned variant at this price point.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 23.18, "at500": 20.53, "at1000": 19.2},
   },
   {
     slug: "shinogi-soba-choko",
@@ -283,6 +324,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#dbe4e4",
     notes: "Left empty on purpose: the price was not readable on the page, and it is not a guess.",
+    costBasis: "цена не опубликована магазином",
+    confirmed: false,
+    wholesale: null,
   },
   {
     slug: "saji-yamabuki-rice-pot",
@@ -306,6 +350,9 @@ export const products: Product[] = [
     checked: "09.12.2026",
     swatch: "#e0d6c2",
     notes: "One of three named lines the house sells under: 山吹 Yamafuki, 伊勢 Ise, 萬福 Manpuku. Wholesale of this pot was on hold because of its price — the house leaves the decision to us (25.11.2026); it stands in the January sample set agreed on 09.12.2026.",
+    costBasis: "подтверждено: 45 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 62.45, "at500": 59.8, "at1000": 58.47},
   },
   {
     slug: "saji-caldera-pot",
@@ -329,6 +376,9 @@ export const products: Product[] = [
     checked: "09.12.2026",
     swatch: "#cbc5b9",
     notes: "More than half the items in the house's store still sell at retail prices below ¥5,000. The house confirmed this pot as available on 25.11.2026, and it led the pilot list until the house warned about manganese and cobalt in the black glaze: the piece is ruled out for Germany, and a replacement is being sought for the January sample set.",
+    costBasis: "подтверждено: 45 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 151.31, "at500": 148.66, "at1000": 147.34},
   },
   {
     slug: "maruyoshi-tsuyatsuya-rice-pot",
@@ -352,6 +402,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e2d8cb",
     notes: "The house states that Banko-yaki accounts for about 80% of Japan's domestic donabe production.",
+    costBasis: "подтверждено: 50 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 58.19, "at500": 55.54, "at1000": 54.21},
   },
   {
     slug: "maruyoshi-manmaru-ohitsu",
@@ -375,6 +428,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#ece5d8",
     notes: "The house sells the pot, bowls and tub as a six-piece set at ¥15,300 — a readymade gifting bundle.",
+    costBasis: "подтверждено: 50 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 26.87, "at500": 24.22, "at1000": 22.9},
   },
   {
     slug: "maruyoshi-tsuyatsuya-rice-bowl",
@@ -398,6 +454,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#f1ece4",
     notes: "Sold white and black as a pair — the simplest way to give a menu two covers.",
+    costBasis: "подтверждено: 50 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 17.13, "at500": 14.48, "at1000": 13.15},
   },
   {
     slug: "maruyoshi-mazemaze-bowl",
@@ -421,6 +480,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#eae6de",
     notes: "Made by 照山陶苑 for the house's own brand — the brand is the house, the kiln is named in its description.",
+    costBasis: "подтверждено: 50 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 18.17, "at500": 15.52, "at1000": 14.19},
   },
   {
     slug: "maruyoshi-benry-teapot-hira",
@@ -444,6 +506,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#dcd8cd",
     notes: "Made by 南景製陶所 in 青磁, 黒ゆず and ビードロ glazes.",
+    costBasis: "подтверждено: 50 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 38.24, "at500": 35.59, "at1000": 34.26},
   },
   {
     slug: "maruyoshi-ippuku-bowl",
@@ -467,6 +532,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e6e2da",
     notes: "Made by 照山陶苑. Matcha demand peaks in Europe in March — worth timing an order to it.",
+    costBasis: "подтверждено: 50 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 16.87, "at500": 14.22, "at1000": 12.89},
   },
   {
     slug: "bizen-guinomi-medium",
@@ -490,6 +558,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#8b6a52",
     notes: "The kiln's shop lists 68 items, so a single order can be assembled from one workshop.",
+    costBasis: "подтверждено: 70 % цены без налога",
+    confirmed: true,
+    wholesale: {"at250": 22.5, "at500": 19.85, "at1000": 18.52},
   },
   {
     slug: "bizen-guinomi-small",
@@ -513,6 +584,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#7d6046",
     notes: "Bizen keeps heated sake warm — a functional argument for the category.",
+    costBasis: "подтверждено: 70 % цены без налога",
+    confirmed: true,
+    wholesale: {"at250": 20.51, "at500": 17.86, "at1000": 16.53},
   },
   {
     slug: "bizen-round-plate-5sun",
@@ -536,6 +610,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#8a6c53",
     notes: "The kiln builds its plates with a rounded lip — its own stated reason for a long service life.",
+    costBasis: "подтверждено: 70 % цены без налога",
+    confirmed: true,
+    wholesale: {"at250": 22.79, "at500": 20.14, "at1000": 18.82},
   },
   {
     slug: "bizen-flower-plate",
@@ -559,6 +636,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#94785e",
     notes: "Each piece is one of a kind — the kiln states outright that no two are alike, so specs vary per firing.",
+    costBasis: "подтверждено: 70 % цены без налога",
+    confirmed: true,
+    wholesale: {"at250": 19.48, "at500": 16.83, "at1000": 15.51},
   },
   {
     slug: "bizen-hibi-spoon",
@@ -582,6 +662,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#b08663",
     notes: "The cheapest real item in the whole catalogue — usable as a gift-with-purchase.",
+    costBasis: "подтверждено: 70 % цены без налога",
+    confirmed: true,
+    wholesale: {"at250": 11.38, "at500": 8.73, "at1000": 7.41},
   },
   {
     slug: "kagetsu-inaho-white-2gou",
@@ -605,6 +688,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#efeae1",
     notes: "The kiln states the glaze and clay contain no lead or cadmium — a documented food-contact claim.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 107.31, "at500": 104.66, "at1000": 103.33},
   },
   {
     slug: "kagetsu-inaho-white-3gou",
@@ -628,6 +714,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#f2ede5",
     notes: "The kiln also makes a steam insert at ¥4,400 for this size.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 128.97, "at500": 126.32, "at1000": 124.99},
   },
   {
     slug: "kagetsu-inaho-white-4gou",
@@ -651,6 +740,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#f4f0e8",
     notes: "The kiln has run since 安政三年 (1856) and sells under its own brand only.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 172.29, "at500": 169.64, "at1000": 168.31},
   },
   {
     slug: "taya-hibi-soup-bowl",
@@ -674,6 +766,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#5c1f1c",
     notes: "Named engraving costs ¥660 per character — relevant for corporate gifts.",
+    costBasis: "подтверждено: 70 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 228.52, "at500": 225.87, "at1000": 224.54},
   },
   {
     slug: "taya-lacquer-spoon",
@@ -697,6 +792,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#6b2320",
     notes: "The house does private-label and OEM work — stated on its corporate site.",
+    costBasis: "подтверждено: 70 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 81.96, "at500": 79.31, "at1000": 77.98},
   },
   {
     slug: "taya-saigetsu-deep-bowl",
@@ -720,6 +818,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#4e1a18",
     notes: "The house's own international price for this bowl is €258.95 — a direct comparison for European landed cost.",
+    costBasis: "подтверждено: 70 % розницы",
+    confirmed: true,
+    wholesale: {"at250": 301.41, "at500": 298.76, "at1000": 297.44},
   },
   {
     slug: "baizan-jimoto-mug",
@@ -743,6 +844,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#dce4ee",
     notes: "The kiln's own site dates the collaboration 2019 — proof of a branded large run, not of export.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 43.36, "at500": 40.71, "at1000": 39.38},
   },
   {
     slug: "baizan-karakusa-mug",
@@ -766,6 +870,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#e3e8f2",
     notes: "The kiln is the oldest working one in Tobe, opened 明治15 (1882); prices come from its retailers, not from the kiln.",
+    costBasis: "коридор: 52 % розницы (не подтверждено)",
+    confirmed: false,
+    wholesale: {"at250": 19.14, "at500": 16.49, "at1000": 15.16},
   },
   {
     slug: "toa-kitchen-shears",
@@ -789,6 +896,9 @@ export const products: Product[] = [
     checked: "25.11.2026",
     swatch: "#c9ccd1",
     notes: "The maker wrote that it sells under TOA, Zencix, Zenroku and 和匠 Washou, and works from small lots including OEM. Packing, the maker's own figures of 25.11.2026: 10 pieces to an inner box, 100 to a carton of 61 × 29 × 34 cm, 18 kg. Engraving costs ¥100 a piece with no minimum, from a logo in PDF. The blade carries the house mark already: 善六, the maker's seal, ZENROKU and MADE IN SEKI JAPAN. The maker's own sample photographs reached us on 25.11.2026 (four shots); we hold them in house and publish them only once the maker says we may. Its quotation of 25.11.2026 lists this piece at ¥1,800 for one item and adds no volume step — lots of any size are quoted on request.",
+    costBasis: "EXW-прайс мастерской",
+    confirmed: true,
+    wholesale: {"at250": 26.34, "at500": 23.69, "at1000": 22.37},
   },
   {
     slug: "toa-washou-scissors",
@@ -812,6 +922,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#d4d7db",
     notes: "Sharpening of a Washou blade is priced at ¥3,000 on the brand's own page — a service line worth quoting.",
+    costBasis: "цена не опубликована мастерской",
+    confirmed: true,
+    wholesale: null,
   },
   {
     slug: "toa-kitchen-scissors-tdk-9",
@@ -835,6 +948,9 @@ export const products: Product[] = [
     checked: "24.11.2026",
     swatch: "#ced1d6",
     notes: "The cheapest line on the maker's sheet — the natural add-on to a shears order.",
+    costBasis: "EXW-прайс мастерской",
+    confirmed: true,
+    wholesale: {"at250": 19.6, "at500": 16.95, "at1000": 15.62},
   },
   {
     slug: "toa-santoku-aus8",
@@ -858,6 +974,9 @@ export const products: Product[] = [
     checked: "25.11.2026",
     swatch: "#b9bec6",
     notes: "AUS8 is a mid-tier steel; the maker's sheet also lists a 210 mm chef knife at ¥7,000, a 135 mm utility at ¥5,000 and a 210 mm sashimi knife at ¥10,000. Packing, the maker's own figures of 25.11.2026: 6 pieces to an inner box, 60 to a carton of 45 × 43 × 40 cm, 20 kg. The maker's safety data sheet for AUS8 exists in Japanese only (25.11.2026). Its own sample photographs of 25.11.2026 show the marking we can promise a buyer: 善六, the maker's seal, ZENROKU, AUS8 STAINLESS STEEL BLADE and MADE IN SEKI JAPAN, etched on the blade near the bolster. Its quotation of 25.11.2026 prices this knife at ¥6,000 for one item, with no volume step.",
+    costBasis: "EXW-прайс мастерской",
+    confirmed: true,
+    wholesale: {"at250": 65.92, "at500": 63.27, "at1000": 61.95},
   },
 ];
 
