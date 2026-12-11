@@ -30,7 +30,7 @@ export default function MakersPage() {
         <PageHero
           label="Workshops"
           title="Eight workshops, six places"
-          lead="Eight workshops sit behind the first collection: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters and a blade maker in Seki. Every card names its workshop where the workshop has agreed to be named; no contact detail is published here."
+          lead="Eight workshops sit behind the first collection: porcelain and stoneware kilns of a few dozen people, a Wajima lacquer house, Bizen potters and a blade maker in Seki. The workshops in the collection are named on their cards; no contact detail is published here."
         />
 
         <PageSection label="Coverage" title="Who makes what, and where">
@@ -75,8 +75,8 @@ export default function MakersPage() {
           <Prose
             dark
             paragraphs={[
-              "A workshop's name, address and telephone belong to the workshop. Where a workshop has agreed, its name stands on every card, in Japanese and in Latin script. Contact details are never published: an enquiry reaches the workshop through us, so the first conversation is ours to carry in Japanese.",
-              "Where a workshop has not yet answered, the card describes the region and the technique instead, and the name comes to you with the quotation, along with photographs of the actual work.",
+              "A workshop's name, address and telephone belong to the workshop. Its name stands on every card, in Japanese and in Latin script, with the town it works in. Contact details are never published: an enquiry reaches the workshop through us, so the first conversation is ours to carry in Japanese.",
+              "What each workshop will and will not do — the minimum order, the lead time, the shaping of the queue — comes with the quotation, along with photographs of the actual work.",
             ]}
           />
         </PageSection>

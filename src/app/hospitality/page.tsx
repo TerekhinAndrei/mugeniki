@@ -40,7 +40,7 @@ export default function HospitalityPage() {
               { title: "Brief and references", text: "Photos of the room, the menu, the light. We translate the look into techniques: glaze, clay body, wood or lacquer, blade finish." },
               { title: "Two workshops, three samples", text: "We approach more than one maker for the same brief, because capacity and willingness to export differ more than skill does." },
               { title: "Samples and testing", text: "Physical samples to your kitchen, plus food-contact documentation for the market you serve." },
-              { title: "Production and delivery", text: "We sit in the workshop during the run, check the batch, and coordinate export and delivery dates against your opening." },
+              { title: "Production and delivery", text: "The workshop checks the batch before it is packed and sends photographs; we check them against the specification and coordinate export and delivery dates against your opening." },
             ]}
           />
           <div style={{ color: "rgba(255,255,255,.7)" }}>

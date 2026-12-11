@@ -21,7 +21,7 @@ export default function WholesalePage() {
         <PageHero
           label="Wholesale"
           title="Japanese tableware, wholesale, from workshops we can name"
-          lead="Ceramics, lacquerware and blades sourced directly from manufacturers in Arita, Yokkaichi, Wajima, Bizen, Tobe and Seki — with production, compliance and export coordinated from Japan."
+          lead="Ceramics, lacquerware and blades sourced directly from manufacturers in Arita, Yokkaichi, Wajima, Bizen, Tobe and Seki — with production, compliance and export handled with the workshops themselves."
         />
 
         <PageSection label="The problem" title="Three or four layers between you and the kiln">
@@ -106,7 +106,7 @@ export default function WholesalePage() {
               { href: "/crafts/yamanaka-lacquer", label: "Yamanaka lacquerware", note: "Turned wood and urushi for bowls, trays and bento." },
               { href: "/crafts/seki-blades", label: "Seki blades", note: "Kitchen knives forged and finished in Gifu." },
               { href: "/hospitality", label: "For hospitality", note: "Tableware and in-room objects for hotels and restaurants." },
-              { href: "/engraving", label: "Engraved gifts", note: "Knives with a name on them, from fifty pieces." },
+              { href: "/engraving", label: "Engraved gifts", note: "Knives with a name on them, made in Seki." },
               { href: "/restoration", label: "Restoration", note: "Repair and re-lacquering by the workshops themselves." },
             ]}
           />

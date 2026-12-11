@@ -9,7 +9,7 @@ import SectionContact from "@/components/SectionContact";
 export const metadata: Metadata = {
   title: "Engraved Japanese Knives for Corporate Gifts",
   description:
-    "Seki-made knives with laser or hand engraving for corporate gifts and client programmes. Small runs from fifty pieces, branded boxes, delivery to the EU.",
+    "Seki-made knives with laser or hand engraving for corporate gifts and client programmes. Branded boxes, delivery to the EU, minimum run confirmed with the workshop.",
   alternates: { canonical: "/engraving" },
 };
 
@@ -21,14 +21,14 @@ export default function EngravingPage() {
         <PageHero
           label="Corporate gifting"
           title="A knife with a name on it"
-          lead="One of the few corporate gifts that gets used every week, made in Seki and engraved for the person receiving it — in runs from fifty pieces."
+          lead="One of the few corporate gifts that gets used every week, made in Seki and engraved for the person receiving it — the minimum run is set with the workshop."
         />
 
         <PageSection label="Why this works" title="A gift people keep">
           <Prose
             paragraphs={[
               "Most corporate gifts end in a drawer. A kitchen knife does not: it is useful, it is personal once a name is on it, and it lasts long enough that the recipient remembers where it came from.",
-              "Seki has been making blades for seven hundred years, and the workshops there will engrave to order — a name, a company mark, a date, a short phrase in Latin or Japanese script. We coordinate the engraving, the handle choice and the box, and ship to the markets you operate in.",
+              "Seki has been making blades for seven hundred years, and the workshops there engrave to order — a name, a company mark, a date, a short phrase in Latin or Japanese script. We confirm with the workshop which models it will engrave, by laser or by hand, before we quote. We coordinate the engraving, the handle choice and the box, and ship to the markets you operate in.",
             ]}
           />
         </PageSection>
@@ -47,7 +47,7 @@ export default function EngravingPage() {
         <PageSection label="Practical details" title="What a buyer needs to know">
           <FactGrid
             items={[
-              { label: "Minimum run", value: "Fifty pieces for an engraved programme; fewer is a conversation, not a price list." },
+              { label: "Minimum run", value: "Set by the workshop for the model you choose; we confirm it, and the engraving method, before quoting. Fewer than the run is a conversation, not a price list." },
               { label: "Lead time", value: "Confirmed per order — engraving and packing sit after production, not before." },
               { label: "Personalisation", value: "Names and marks in Latin or Japanese script, checked as a proof before engraving." },
               { label: "Packing", value: "Branded box, no plastic, with a card on the maker, the steel and care." },

@@ -3,20 +3,20 @@ import SectionLabel from "./SectionLabel";
 
 const items = [
   {
-    title: "Authentic Access",
-    desc: "Direct connections with Japanese manufacturers and regional producers — relationships built through years of trusted presence in Japan.",
+    title: "Direct Access",
+    desc: "We deal with the workshop itself — the kiln in Arita, the lacquer house in Wajima, the blade maker in Seki. No trading house sits between you and the maker.",
   },
   {
-    title: "Cultural Understanding",
-    desc: "We combine deep Japanese business knowledge with global market experience. That combination is rare, and it makes all the difference.",
+    title: "Working in Japanese",
+    desc: "We write, call and negotiate in Japanese, and put every exchange in front of you in your own language, so you decide on the same information we do.",
   },
   {
     title: "Long-Term Relationships",
-    desc: "We believe successful partnerships are built over time. Our approach is never transactional — it is collaborative and enduring.",
+    desc: "Before a piece goes on your shelf we ask the workshop what it can still make in five years. A collection that cannot be reordered is not a collection.",
   },
   {
     title: "Quality Without Compromise",
-    desc: "Japanese craftsmanship deserves global recognition. We ensure every product that leaves Japan reflects the standard it was made to.",
+    desc: "The workshop's name stands on the card, the price is one we can hold, and the test documents come with the sample where the workshop has them.",
   },
 ];
 

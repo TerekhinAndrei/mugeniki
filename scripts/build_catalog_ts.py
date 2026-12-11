@@ -24,8 +24,8 @@ FIELDS = [
     ("moq", "moq"), ("leadTime", "leadTime"), ("exportStatus", "exportStatus"),
     ("source", "source"), ("sourceLabel", "sourceLabel"),
     ("checked", "checked"), ("swatch", "swatch"), ("notes", "notes"),
-    ("costBasis", "costBasis"), ("confirmed", "confirmed"), ("wholesale", "wholesale"),
-    ("exwEur", "exwEur"), ("vol", "vol"), ("single", "single"), ("minOrder", "minOrder"),
+    ("confirmed", "confirmed"), ("wholesale", "wholesale"),
+    ("exwEur", "exwEur"), ("vol", "vol"), ("singleNote", "singleNote"), ("minOrder", "minOrder"),
 ]
 
 HEAD = '''export type Product = {
@@ -50,8 +50,6 @@ HEAD = '''export type Product = {
   checked: string;
   swatch: string;
   notes: string;
-  /** Как получена себестоимость: подтверждено письмом мастерской или коридор. */
-  costBasis: string;
   /** true — цена мастерской подтверждена письмом, false — считаем по коридору. */
   confirmed: boolean;
   /** Наша оптовая цена за штуку по объёмам, политика «предоплата, под заказ». */
@@ -60,8 +58,8 @@ HEAD = '''export type Product = {
   exwEur: number | null;
   /** Объём места в м³ на штуку. */
   vol: number | null;
-  /** Готовность мастерской работать поштучно, со ссылкой на письмо. */
-  single: { status: "yes" | "fee" | "sample" | "no" | "shop" | "unknown"; minQty: number | null; note: string } | null;
+  /** Английская строка для карточки: как мастерская берёт штучные заказы. */
+  singleNote: string | null;
   /** Минимальное количество, которое берёт мастерская. */
   minOrder: number | null;
 };
@@ -121,23 +119,41 @@ def ts_value(key, value):
     return json.dumps(value, ensure_ascii=False)
 
 
+SINGLE_EN = {
+    "yes": "The workshop supplies single pieces.",
+    "sample": "A single piece comes as a paid sample, at the price shown.",
+    "fee": "Small quantities are accepted; below the workshop's packing threshold a packing fee is added.",
+    "shop": "Sold piece by piece in the workshop's own shop in Japan; wholesale terms are not confirmed yet.",
+    "unknown": "Single-piece terms are not confirmed yet.",
+}
+
+
+def single_note(row):
+    s = row.get("single")
+    if not s:
+        return None
+    if s.get("status") == "no":
+        q = s.get("minQty") or row.get("minOrder")
+        return f"The workshop takes orders from {q} pieces." if q else SINGLE_EN["unknown"]
+    return SINGLE_EN.get(s.get("status") or "unknown", SINGLE_EN["unknown"])
+
+
 def priced(p):
     """Добавляет к позиции каталога себестоимость, нашу оптовую цену и условия поштучной работы."""
     row = PRICING.get(p["slug"])
     if not row:
-        return {**p, "costBasis": "нет данных", "confirmed": False, "wholesale": None,
-                "exwEur": None, "vol": None, "single": None, "minOrder": None}
+        return {**p, "confirmed": False, "wholesale": None,
+                "exwEur": None, "vol": None, "singleNote": None, "minOrder": None}
     t = row["tiers"]
     def at(q):
         v = t.get(str(q)) or t.get(q)
         return None if not v else round(v["P1"], 2)
     return {**p,
-            "costBasis": row["basis"],
             "confirmed": bool(row["confirmed"]),
             "wholesale": None if row["exw"] is None else {"at250": at(250), "at500": at(500), "at1000": at(1000)},
             "exwEur": None if row["exw"] is None else round(row["exw"], 4),
             "vol": row["vol"],
-            "single": row["single"],
+            "singleNote": single_note(row),
             "minOrder": row["minOrder"]}
 
 

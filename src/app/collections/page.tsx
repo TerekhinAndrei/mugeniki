@@ -17,7 +17,7 @@ const placeCount = new Set(products.map((p) => p.region)).size;
 export const metadata: Metadata = {
   title: "Catalogue — Japanese Ceramics, Tea Wares, Lacquer and Blades",
   description:
-    `${products.length} pieces from ${makerCount} workshops — ceramics, tea wares, lacquerware and blades, priced as the workshops publish them. Wholesale terms quoted per order.`,
+    `${products.length} pieces from ${makerCount} workshops — ceramics, tea wares, lacquerware and blades, with the workshop's own price where it has given us one. Wholesale terms quoted per order.`,
   alternates: { canonical: "/collections" },
 };
 
@@ -46,7 +46,21 @@ export default async function CollectionsPage() {
         </PageSection>
 
         <PageSection label="The collection" title="Filter by what you need" tone="dark">
-          <CatalogueGrid products={products} rates={rates} />
+          <CatalogueGrid
+            products={products.map((p) => ({
+              slug: p.slug,
+              name: p.name,
+              nameJa: p.nameJa,
+              makerJa: p.makerJa,
+              region: p.region,
+              category: p.category,
+              technique: p.technique,
+              swatch: p.swatch,
+              priceJpy: p.priceJpy,
+              priceNote: p.priceNote,
+            }))}
+            rates={rates}
+          />
         </PageSection>
 
         <PageSection label="Next step" title="From a page to a purchase order">

@@ -30,10 +30,10 @@ export default function SectionExplore() {
         <RevealWrapper delay={1}>
           <Related
             items={[
-              { href: "/collections", label: "Catalogue", note: `${products.length} pieces from ${makerCount} workshops, priced as the workshops publish them.` },
+              { href: "/collections", label: "Catalogue", note: `${products.length} pieces from ${makerCount} workshops, with the workshop's own price on the card.` },
               { href: "/wholesale", label: "Wholesale", note: "Ceramics, lacquerware and blades, priced at 300, 600 and 1,000 pieces." },
               { href: "/hospitality", label: "Hospitality", note: "Collections for hotels and restaurants, with a plan for breakage." },
-              { href: "/engraving", label: "Engraved gifts", note: "Corporate programmes from fifty pieces, made in Seki." },
+              { href: "/engraving", label: "Engraved gifts", note: "Knives with a name on them, made in Seki." },
               { href: "/restoration", label: "Restoration", note: "Repair by the workshops that made the piece." },
               { href: "/crafts", label: "Craft regions", note: "Arita, Yamanaka and Seki — what each place actually makes." },
               { href: "/makers", label: "Maker index", note: "Arita, Yokkaichi, Wajima, Bizen, Tobe, Seki — who makes what." },

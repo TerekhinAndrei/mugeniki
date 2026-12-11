@@ -3,10 +3,16 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Product } from "@/data/products";
+import type { Product } from "@/data/products";
 import { getPhoto, photoLine } from "@/lib/photos";
 import { CurrencySwitch, Price } from "@/components/Currency";
 import { FALLBACK_RATES, type Rates } from "@/lib/rates";
+
+/** Только те поля, что видит посетитель: себестоимость и заметки мастерских на клиент не уходят. */
+export type GridProduct = Pick<
+  Product,
+  "slug" | "name" | "nameJa" | "makerJa" | "region" | "category" | "technique" | "swatch" | "priceJpy" | "priceNote"
+>;
 
 function ProductImage({
   slug,
@@ -43,7 +49,7 @@ function ProductImage({
   );
 }
 
-export default function CatalogueGrid({ products, rates = FALLBACK_RATES }: { products: Product[]; rates?: Rates }) {
+export default function CatalogueGrid({ products, rates = FALLBACK_RATES }: { products: GridProduct[]; rates?: Rates }) {
   const [filter, setFilter] = useState<string>("All");
 
   const categories = useMemo(

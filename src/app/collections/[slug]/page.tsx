@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSection, { Prose, FactGrid } from "@/components/PageSection";
 import PriceCalculator from "@/components/PriceCalculator";
+import { ladderFor, unitFor } from "@/lib/pricing";
 import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 import Image from "next/image";
@@ -154,7 +155,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 and your market.
               </p>
               {p.exwEur != null && p.confirmed && p.vol != null ? (
-                <PriceCalculator exw={p.exwEur} vol={p.vol} minOrder={p.minOrder} single={p.single} />
+                <PriceCalculator
+                  slug={p.slug}
+                  note={p.singleNote}
+                  minOrder={p.minOrder}
+                  initialQty={250}
+                  initialUnit={unitFor({ exw: p.exwEur, vol: p.vol }, 250)}
+                  initialLadder={ladderFor({ exw: p.exwEur, vol: p.vol })}
+                />
               ) : (
                 <p style={{ marginTop: "1.25rem", fontSize: "0.9rem", color: "var(--muted)", lineHeight: 1.7 }}>
                   {p.exwEur != null

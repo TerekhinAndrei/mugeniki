@@ -1,52 +1,48 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pricing } from "@/data/products";
 
-type Single = { status: string; minQty: number | null; note: string } | null;
+type Row = { q: number; unit: number };
 
 const QUICK = [1, 10, 50, 100, 250, 500, 1000];
-const LADDER = [1, 10, 50, 100, 250, 500, 1000];
-
-const singleLine = (single: Single, minOrder: number | null): string => {
-  const s = single?.status;
-  if (s === "no" && minOrder) return `The workshop takes orders from ${minOrder} pieces.`;
-  if (s === "sample") return "A single piece is available as a paid sample at the price shown.";
-  if (s === "yes") return "The workshop supplies single pieces.";
-  if (s === "fee") return "Small quantities are accepted; below the workshop's packing threshold a packing fee is added.";
-  if (s === "shop") return "Sold piece by piece in the workshop's own shop in Japan; the wholesale condition is not yet confirmed.";
-  return "Single-piece terms are not confirmed yet.";
-};
 
 export default function PriceCalculator({
-  exw,
-  vol,
+  slug,
+  note,
   minOrder,
-  single,
+  initialQty,
+  initialUnit,
+  initialLadder,
 }: {
-  exw: number;
-  vol: number;
+  slug: string;
+  note: string | null;
   minOrder: number | null;
-  single: Single;
+  initialQty: number;
+  initialUnit: number;
+  initialLadder: Row[];
 }) {
-  const [qty, setQty] = useState(250);
+  const [qty, setQty] = useState(initialQty);
+  const [unit, setUnit] = useState(initialUnit);
+  const [ladder, setLadder] = useState<Row[]>(initialLadder);
+  const asked = useRef(initialQty);
 
-  const calc = useMemo(() => {
-    const landedAt = (q: number) =>
-      (exw + vol * pricing.freight + pricing.fixed / q + pricing.packaging) *
-      (1 + pricing.breakage) *
-      (1 + pricing.finance);
-    const unit = landedAt(qty) * pricing.margin;
-    return {
-      unit,
-      total: unit * qty,
-      landed: landedAt(qty),
-      ladder: LADDER.map((q) => ({
-        q,
-        unit: landedAt(q) * pricing.margin,
-      })),
-    };
-  }, [exw, vol, qty]);
+  useEffect(() => {
+    if (qty === asked.current) return;
+    const t = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/price?slug=${encodeURIComponent(slug)}&qty=${qty}`);
+        if (!res.ok) return;
+        const data = (await res.json()) as { unit: number; ladder: Row[] };
+        asked.current = qty;
+        setUnit(data.unit);
+        if (data.ladder) setLadder(data.ladder);
+      } catch {
+        /* keep the last price we know */
+      }
+    }, 180);
+    return () => clearTimeout(t);
+  }, [qty, slug]);
 
   const belowMin = !!minOrder && minOrder > 1 && qty < minOrder;
   const eur = (v: number) => `€${v.toFixed(2)}`;
@@ -66,11 +62,11 @@ export default function PriceCalculator({
       </p>
 
       <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.9rem", margin: 0, lineHeight: 1.15 }}>
-        {eur(calc.unit)}
+        {eur(unit)}
         <span style={{ fontSize: "0.85rem", color: "var(--muted)", fontFamily: "inherit" }}> per piece</span>
       </p>
       <p style={{ fontSize: "0.85rem", color: "var(--muted)", margin: ".2rem 0 0" }}>
-        {qty.toLocaleString("en-US")} {qty === 1 ? "piece" : "pieces"} — {eur(calc.total)} in total, delivered ex-works Japan
+        {qty.toLocaleString("en-US")} {qty === 1 ? "piece" : "pieces"} — {eur(unit * qty)} in total, delivered ex-works Japan
       </p>
 
       <div style={{ marginTop: "1rem" }}>
@@ -105,6 +101,7 @@ export default function PriceCalculator({
           <input
             type="number"
             min={1}
+            max={20000}
             value={qty}
             onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
             aria-label="Quantity, pieces"
@@ -120,7 +117,7 @@ export default function PriceCalculator({
       </div>
 
       <p style={{ fontSize: "0.8rem", color: belowMin ? "#a8622a" : "var(--muted)", marginTop: ".75rem", lineHeight: 1.7 }}>
-        {singleLine(single, minOrder)} {belowMin ? `Below ${minOrder} pieces we quote the piece as a sample.` : ""}
+        {note} {belowMin ? `Below ${minOrder} pieces we quote the piece as a sample.` : ""}
       </p>
 
       <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8rem", marginTop: ".9rem" }}>
@@ -138,7 +135,7 @@ export default function PriceCalculator({
           </tr>
         </thead>
         <tbody>
-          {calc.ladder.map((row) => (
+          {ladder.map((row) => (
             <tr key={row.q} style={{ background: row.q === qty ? "#fbf7f0" : "transparent" }}>
               <td style={{ padding: ".3rem 0", borderBottom: "1px solid var(--line)" }}>{row.q.toLocaleString("en-US")}</td>
               <td style={{ padding: ".3rem 0", textAlign: "right", borderBottom: "1px solid var(--line)" }}>{eur(row.unit)}</td>

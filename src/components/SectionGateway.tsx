@@ -2,9 +2,9 @@ import RevealWrapper from "./RevealWrapper";
 import SectionLabel from "./SectionLabel";
 
 const items = [
-  { label: "Culture", text: "Business culture and negotiation practices" },
+  { label: "Language", text: "Letters, calls and negotiations in Japanese" },
   { label: "Standards", text: "Manufacturing quality and regional specialties" },
-  { label: "Networks", text: "Trusted supplier relationships across Japan" },
+  { label: "Networks", text: "The workshops we name, priced and written to" },
   { label: "Longevity", text: "Long-term partnership and relationship management" },
 ];
 
@@ -26,11 +26,12 @@ export default function SectionGateway() {
             Your Gateway to Japanese Manufacturing
           </h2>
           <p style={{ color: "rgba(255,255,255,.6)", fontSize: "0.95rem", lineHeight: 1.9, marginBottom: "1.25rem" }}>
-            Working with Japanese suppliers requires more than translation. It requires deep
-            understanding of culture, standards, and long-term relationship building.
+            Working with Japanese suppliers takes more than translation. It takes the letter in the right
+            register, patience with a kiln&apos;s firing schedule, and documents your auditor will accept.
           </p>
           <p style={{ color: "rgba(255,255,255,.6)", fontSize: "0.95rem", lineHeight: 1.9 }}>
-            Mugeniki provides the local expertise needed to successfully operate in Japan.
+            Mugeniki does that work and reports it: the workshop&apos;s own price, the lead time it will hold,
+            what it can still make in five years.
           </p>
         </RevealWrapper>
 

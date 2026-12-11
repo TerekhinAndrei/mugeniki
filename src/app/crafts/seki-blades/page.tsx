@@ -40,7 +40,7 @@ export default function SekiPage() {
               { label: "Kitchen knives", value: "Santoku, gyuto, nakiri, bunka and petty, in carbon and stainless, from small workshops in Seki." },
               { label: "House knives", value: "Sets for restaurant kitchens, with a consistent handle and an agreed sharpening plan." },
               { label: "Scissors", value: "Seki's other tradition — tailoring, kitchen and craft scissors, including OEM runs." },
-              { label: "Engraving", value: "Names, marks and dates on the blade, from fifty pieces, for corporate gifts." },
+              { label: "Engraving", value: "Names, marks and dates on the blade for corporate gifts; the method and the minimum run are confirmed with the workshop before we quote." },
               { label: "Handles and boxes", value: "Wa or western handles, magnolia and lacquered wood, with a branded box for gifting." },
             ]}
           />
@@ -54,8 +54,9 @@ export default function SekiPage() {
             ]}
           />
           <Callout>
-            Engraved runs start at fifty pieces. We quote blade, engraving and packaging separately so a corporate
-            buyer can see what each part costs.
+            Engraving is done to order by the workshop. We confirm the method, the proof and the minimum run with
+            the workshop, and quote the blade, the engraving and the packaging separately so a corporate buyer can
+            see what each part costs.
           </Callout>
         </PageSection>
 

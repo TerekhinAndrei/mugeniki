@@ -21,7 +21,7 @@ export default function RestorationPage() {
         <PageHero
           label="Restoration"
           title="Repair, by the people who made it"
-          lead="A cracked bowl is not always the end of a bowl. Where a workshop still has the technique, we take the piece back and have it repaired — and we tell you plainly when it cannot be."
+          lead="A cracked bowl is not always the end of a bowl. Where a workshop still practises the repair, we ask it to take the piece back — and we tell you plainly when it cannot."
         />
 
         <PageSection label="What can be repaired" title="Four kinds of damage">
