@@ -52,6 +52,28 @@ POLICIES = [
 
 TIERS = [30, 100, 250, 500, 1000, 1900]
 
+# Готовность мастерской работать поштучно. Только то, что сказано письмом.
+# status: yes — берёт штучно; fee — берёт, но добавляет упаковочный сбор;
+#         sample — единичная штука только как платный образец;
+#         no — есть минимальный лот; shop — поштучно продаёт в своём магазине в Японии,
+#         условие опта не подтверждено; unknown — не подтверждено.
+SINGLE = {
+    "Saji Tōki": dict(status="sample", minQty=1,
+                      note="Единичную штуку мастерская даёт как платный образец по цене сделки (письмо 04.12.2026)."),
+    "Maruyoshi Tōki": dict(status="yes", minQty=1,
+                           note="Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."),
+    "Gorobee-gama": dict(status="fee", minQty=1,
+                         note="Мелкие партии принимают, но ниже порога добавляют упаковочный сбор (письмо 01.12.2026)."),
+    "Taya Shikkiten": dict(status="no", minQty=20,
+                           note="Минимальный заказ 20 штук (письмо 23.11.2026)."),
+    "Tōa Scissors": dict(status="yes", minQty=1,
+                         note="Цены даны поштучно (прайс 24.11.2026), минимальный лот по позиции."),
+    "Kōyōgama": dict(status="shop", minQty=1,
+                     note="В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."),
+    "Kagetsu": dict(status="unknown", minQty=None, note="Условие поштучной работы не подтверждено."),
+    "Baizan-gama": dict(status="unknown", minQty=None, note="Условие поштучной работы не подтверждено."),
+}
+
 # ---------------------------------------------------------------- подтверждённые условия
 # basis: "share" — доля от японской розницы (с налогом);
 #        "share_ex_tax" — доля от цены без налога;
@@ -136,10 +158,13 @@ def build(corridor="mid"):
     for it in load_catalog():
         vol, why = volume_for(it["slug"], it["category"])
         exw, basis = exw_eur(it, corridor)
+        single = SINGLE.get(it["maker"], dict(status="unknown", minQty=None,
+                                              note="Условие поштучной работы не подтверждено."))
         row = dict(slug=it["slug"], name=it["name"], nameJa=it["nameJa"], maker=it["maker"],
                    makerJa=it["makerJa"], category=it["category"], region=it["region"],
                    retailJpy=it.get("priceJpy"), vol=vol, volWhy=why, exw=exw, basis=basis,
                    confirmed=it["maker"] in CONFIRMED, tiers={}, moq=it.get("moq"),
+                   single=single, minOrder=single["minQty"],
                    leadTime=it.get("leadTime"), exportStatus=it.get("exportStatus"))
         for q in TIERS:
             if exw is None:

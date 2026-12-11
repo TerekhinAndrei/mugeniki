@@ -10,6 +10,7 @@ import json
 import pathlib
 
 from catalog_data import CATALOG
+import pricing_model as pm
 from pricing_model import build as build_pricing
 
 PRICING = {row["slug"]: row for row in build_pricing()["items"]}
@@ -24,6 +25,7 @@ FIELDS = [
     ("source", "source"), ("sourceLabel", "sourceLabel"),
     ("checked", "checked"), ("swatch", "swatch"), ("notes", "notes"),
     ("costBasis", "costBasis"), ("confirmed", "confirmed"), ("wholesale", "wholesale"),
+    ("exwEur", "exwEur"), ("vol", "vol"), ("single", "single"), ("minOrder", "minOrder"),
 ]
 
 HEAD = '''export type Product = {
@@ -54,6 +56,14 @@ HEAD = '''export type Product = {
   confirmed: boolean;
   /** Наша оптовая цена за штуку по объёмам, политика «предоплата, под заказ». */
   wholesale: { at250: number | null; at500: number | null; at1000: number | null } | null;
+  /** Себестоимость мастерской в евро на штуку (EXW). */
+  exwEur: number | null;
+  /** Объём места в м³ на штуку. */
+  vol: number | null;
+  /** Готовность мастерской работать поштучно, со ссылкой на письмо. */
+  single: { status: "yes" | "fee" | "sample" | "no" | "shop" | "unknown"; minQty: number | null; note: string } | null;
+  /** Минимальное количество, которое берёт мастерская. */
+  minOrder: number | null;
 };
 
 /**
@@ -73,6 +83,22 @@ export const products: Product[] = [
 '''
 
 TAIL = '''];
+
+/**
+ * Числа расчёта цены — те же, что в модели: scripts/pricing_model.py.
+ * Страница считает цену из них в браузере, поэтому видно, как она падает с объёмом.
+ */
+export const pricing = {
+  fx: __FX__,
+  fxDate: "__FXDATE__",
+  freight: __FREIGHT__,
+  fixed: __FIXED__,
+  packaging: __PACK__,
+  breakage: __BREAK__,
+  finance: __FIN__,
+  duty: __DUTY__,
+  margin: 1.6,
+};
 
 export const collections = Array.from(
   new Map(products.map((p) => [p.category, products.filter((x) => x.category === p.category)])).entries()
@@ -96,10 +122,11 @@ def ts_value(key, value):
 
 
 def priced(p):
-    """Добавляет к позиции каталога себестоимость и нашу оптовую цену."""
+    """Добавляет к позиции каталога себестоимость, нашу оптовую цену и условия поштучной работы."""
     row = PRICING.get(p["slug"])
     if not row:
-        return {**p, "costBasis": "нет данных", "confirmed": False, "wholesale": None}
+        return {**p, "costBasis": "нет данных", "confirmed": False, "wholesale": None,
+                "exwEur": None, "vol": None, "single": None, "minOrder": None}
     t = row["tiers"]
     def at(q):
         v = t.get(str(q)) or t.get(q)
@@ -107,7 +134,11 @@ def priced(p):
     return {**p,
             "costBasis": row["basis"],
             "confirmed": bool(row["confirmed"]),
-            "wholesale": None if row["exw"] is None else {"at250": at(250), "at500": at(500), "at1000": at(1000)}}
+            "wholesale": None if row["exw"] is None else {"at250": at(250), "at500": at(500), "at1000": at(1000)},
+            "exwEur": None if row["exw"] is None else round(row["exw"], 4),
+            "vol": row["vol"],
+            "single": row["single"],
+            "minOrder": row["minOrder"]}
 
 
 blocks = []
@@ -119,8 +150,15 @@ for p in CATALOG:
     lines.append("  },")
     blocks.append("\n".join(lines))
 
+tail = (TAIL.replace("__FX__", str(pm.FX_EUR_JPY)).replace("__FXDATE__", "10.12.2026")
+            .replace("__FREIGHT__", str(pm.FREIGHT_M3))
+            .replace("__FIXED__", str(pm.ORIGIN_FIXED + pm.DEST_FIXED))
+            .replace("__PACK__", str(pm.PACKAGING))
+            .replace("__BREAK__", str(pm.BREAKAGE))
+            .replace("__FIN__", str(pm.FINANCE))
+            .replace("__DUTY__", str(pm.DUTY)))
 out = pathlib.Path("src/data/products.ts")
-out.write_text(HEAD + "\n".join(blocks) + "\n" + TAIL, encoding="utf-8")
+out.write_text(HEAD + "\n".join(blocks) + "\n" + tail, encoding="utf-8")
 
 with_price = sum(1 for p in CATALOG if p.get("priceJpy"))
 print(f"saved {out}: {len(CATALOG)} товаров, из них с ценой {with_price}")

@@ -5,6 +5,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import PageSection, { Prose, FactGrid } from "@/components/PageSection";
+import PriceCalculator from "@/components/PriceCalculator";
 import Related from "@/components/Related";
 import SectionContact from "@/components/SectionContact";
 import Image from "next/image";
@@ -152,25 +153,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 Wholesale price, minimum order, packing and lead time are quoted for your order
                 and your market.
               </p>
-              {p.wholesale && p.confirmed ? (
-                <div style={{ marginTop: "1.25rem", borderTop: "1px solid var(--line)", paddingTop: "1.1rem" }}>
-                  <p style={{ fontSize: "0.62rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--muted)", marginBottom: ".55rem" }}>
-                    Our wholesale price, made to order
-                  </p>
-                  <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.25rem", margin: 0 }}>
-                    €{p.wholesale.at250?.toFixed(2)} <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>per piece at 250</span>
-                    {" · "}€{p.wholesale.at500?.toFixed(2)} <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>at 500</span>
-                    {" · "}€{p.wholesale.at1000?.toFixed(2)} <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>at 1 000</span>
-                  </p>
-                  <p style={{ fontSize: "0.8rem", color: "var(--muted)", marginTop: ".5rem", lineHeight: 1.7 }}>
-                    Prices in euro, ex-works Japan, with the workshop&apos;s own figure confirmed to us. Payment in advance,
-                    2–3 months from order. Below 250 pieces a separate packing and freight line applies.
-                    The buyer is the importer of record in the EU.
-                  </p>
-                </div>
+              {p.exwEur != null && p.confirmed && p.vol != null ? (
+                <PriceCalculator exw={p.exwEur} vol={p.vol} minOrder={p.minOrder} single={p.single} />
               ) : (
                 <p style={{ marginTop: "1.25rem", fontSize: "0.9rem", color: "var(--muted)", lineHeight: 1.7 }}>
-                  {p.wholesale
+                  {p.exwEur != null
                     ? "Wholesale on request — this workshop has not yet given us its export price, and we do not quote a figure we cannot hold."
                     : "Price on request — the workshop publishes no price for this piece."}
                 </p>

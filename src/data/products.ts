@@ -26,6 +26,14 @@ export type Product = {
   confirmed: boolean;
   /** Наша оптовая цена за штуку по объёмам, политика «предоплата, под заказ». */
   wholesale: { at250: number | null; at500: number | null; at1000: number | null } | null;
+  /** Себестоимость мастерской в евро на штуку (EXW). */
+  exwEur: number | null;
+  /** Объём места в м³ на штуку. */
+  vol: number | null;
+  /** Готовность мастерской работать поштучно, со ссылкой на письмо. */
+  single: { status: "yes" | "fee" | "sample" | "no" | "shop" | "unknown"; minQty: number | null; note: string } | null;
+  /** Минимальное количество, которое берёт мастерская. */
+  minOrder: number | null;
 };
 
 /**
@@ -67,6 +75,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 30.69, "at500": 28.04, "at1000": 26.71},
+    exwEur: 12.5854,
+    vol: 0.003,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "kohanako-round-donburi-large",
@@ -93,6 +105,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 30.69, "at500": 28.04, "at1000": 26.71},
+    exwEur: 12.5854,
+    vol: 0.003,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "hana-musubi-mokko-kobachi",
@@ -119,6 +135,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 25.0, "at500": 22.35, "at1000": 21.03},
+    exwEur: 9.153,
+    vol: 0.003,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "sanbo-naburi-bachi",
@@ -145,6 +165,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 26.08, "at500": 23.43, "at1000": 22.11},
+    exwEur: 9.8068,
+    vol: 0.003,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "rinka-plate-large",
@@ -171,6 +195,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 28.49, "at500": 25.84, "at1000": 24.52},
+    exwEur: 11.4413,
+    vol: 0.002,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "kikuzaki-oval-plate",
@@ -197,6 +225,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 18.21, "at500": 15.55, "at1000": 14.23},
+    exwEur: 5.2303,
+    vol: 0.002,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "rim-octagonal-plate",
@@ -223,6 +255,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 17.66, "at500": 15.01, "at1000": 13.69},
+    exwEur: 4.9034,
+    vol: 0.002,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "canele-mug",
@@ -249,6 +285,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 22.93, "at500": 20.28, "at1000": 18.95},
+    exwEur: 8.1724,
+    vol: 0.0015,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "shochikubai-small-dish-set",
@@ -275,6 +315,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 39.32, "at500": 36.67, "at1000": 35.35},
+    exwEur: 17.9792,
+    vol: 0.002,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "dessert-cup-large",
@@ -301,6 +345,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 23.18, "at500": 20.53, "at1000": 19.2},
+    exwEur: 8.321,
+    vol: 0.0015,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "shinogi-soba-choko",
@@ -327,6 +375,10 @@ export const products: Product[] = [
     costBasis: "цена не опубликована магазином",
     confirmed: false,
     wholesale: null,
+    exwEur: null,
+    vol: 0.0008,
+    single: {"status": "shop", "minQty": 1, "note": "В своём магазине продаёт поштучно со склада; условие опта ещё не подтверждено."},
+    minOrder: 1,
   },
   {
     slug: "saji-yamabuki-rice-pot",
@@ -353,6 +405,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 45 % розницы",
     confirmed: true,
     wholesale: {"at250": 62.45, "at500": 59.8, "at1000": 58.47},
+    exwEur: 30.8607,
+    vol: 0.008,
+    single: {"status": "sample", "minQty": 1, "note": "Единичную штуку мастерская даёт как платный образец по цене сделки (письмо 04.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "saji-caldera-pot",
@@ -379,6 +435,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 45 % розницы",
     confirmed: true,
     wholesale: {"at250": 151.31, "at500": 148.66, "at1000": 147.34},
+    exwEur: 84.8668,
+    vol: 0.006,
+    single: {"status": "sample", "minQty": 1, "note": "Единичную штуку мастерская даёт как платный образец по цене сделки (письмо 04.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "maruyoshi-tsuyatsuya-rice-pot",
@@ -405,6 +465,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 50 % розницы",
     confirmed: true,
     wholesale: {"at250": 58.19, "at500": 55.54, "at1000": 54.21},
+    exwEur: 28.2889,
+    vol: 0.008,
+    single: {"status": "yes", "minQty": 1, "note": "Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "maruyoshi-manmaru-ohitsu",
@@ -431,6 +495,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 50 % розницы",
     confirmed: true,
     wholesale: {"at250": 26.87, "at500": 24.22, "at1000": 22.9},
+    exwEur: 9.744,
+    vol: 0.006,
+    single: {"status": "yes", "minQty": 1, "note": "Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "maruyoshi-tsuyatsuya-rice-bowl",
@@ -457,6 +525,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 50 % розницы",
     confirmed: true,
     wholesale: {"at250": 17.13, "at500": 14.48, "at1000": 13.15},
+    exwEur: 4.4005,
+    vol: 0.003,
+    single: {"status": "yes", "minQty": 1, "note": "Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "maruyoshi-mazemaze-bowl",
@@ -483,6 +555,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 50 % розницы",
     confirmed: true,
     wholesale: {"at250": 18.17, "at500": 15.52, "at1000": 14.19},
+    exwEur: 5.0291,
+    vol: 0.003,
+    single: {"status": "yes", "minQty": 1, "note": "Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "maruyoshi-benry-teapot-hira",
@@ -509,6 +585,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 50 % розницы",
     confirmed: true,
     wholesale: {"at250": 38.24, "at500": 35.59, "at1000": 34.26},
+    exwEur: 17.1448,
+    vol: 0.003,
+    single: {"status": "yes", "minQty": 1, "note": "Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "maruyoshi-ippuku-bowl",
@@ -535,6 +615,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 50 % розницы",
     confirmed: true,
     wholesale: {"at250": 16.87, "at500": 14.22, "at1000": 12.89},
+    exwEur: 4.2433,
+    vol: 0.003,
+    single: {"status": "yes", "minQty": 1, "note": "Минимального лота нет; на экспорт просят коробками (письмо 03.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "bizen-guinomi-medium",
@@ -561,6 +645,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % цены без налога",
     confirmed: true,
     wholesale: {"at250": 22.5, "at500": 19.85, "at1000": 18.52},
+    exwEur: 8.0009,
+    vol: 0.001,
+    single: {"status": "fee", "minQty": 1, "note": "Мелкие партии принимают, но ниже порога добавляют упаковочный сбор (письмо 01.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "bizen-guinomi-small",
@@ -587,6 +675,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % цены без налога",
     confirmed: true,
     wholesale: {"at250": 20.51, "at500": 17.86, "at1000": 16.53},
+    exwEur: 6.8008,
+    vol: 0.001,
+    single: {"status": "fee", "minQty": 1, "note": "Мелкие партии принимают, но ниже порога добавляют упаковочный сбор (письмо 01.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "bizen-round-plate-5sun",
@@ -613,6 +705,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % цены без налога",
     confirmed: true,
     wholesale: {"at250": 22.79, "at500": 20.14, "at1000": 18.82},
+    exwEur: 8.0009,
+    vol: 0.002,
+    single: {"status": "fee", "minQty": 1, "note": "Мелкие партии принимают, но ниже порога добавляют упаковочный сбор (письмо 01.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "bizen-flower-plate",
@@ -639,6 +735,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % цены без налога",
     confirmed: true,
     wholesale: {"at250": 19.48, "at500": 16.83, "at1000": 15.51},
+    exwEur: 6.0007,
+    vol: 0.002,
+    single: {"status": "fee", "minQty": 1, "note": "Мелкие партии принимают, но ниже порога добавляют упаковочный сбор (письмо 01.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "bizen-hibi-spoon",
@@ -665,6 +765,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % цены без налога",
     confirmed: true,
     wholesale: {"at250": 11.38, "at500": 8.73, "at1000": 7.41},
+    exwEur: 1.4002,
+    vol: 0.0004,
+    single: {"status": "fee", "minQty": 1, "note": "Мелкие партии принимают, но ниже порога добавляют упаковочный сбор (письмо 01.12.2026)."},
+    minOrder: 1,
   },
   {
     slug: "kagetsu-inaho-white-2gou",
@@ -691,6 +795,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 107.31, "at500": 104.66, "at1000": 103.33},
+    exwEur: 58.841,
+    vol: 0.003,
+    single: {"status": "unknown", "minQty": null, "note": "Условие поштучной работы не подтверждено."},
+    minOrder: null,
   },
   {
     slug: "kagetsu-inaho-white-3gou",
@@ -717,6 +825,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 128.97, "at500": 126.32, "at1000": 124.99},
+    exwEur: 71.9168,
+    vol: 0.003,
+    single: {"status": "unknown", "minQty": null, "note": "Условие поштучной работы не подтверждено."},
+    minOrder: null,
   },
   {
     slug: "kagetsu-inaho-white-4gou",
@@ -743,6 +855,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 172.29, "at500": 169.64, "at1000": 168.31},
+    exwEur: 98.0684,
+    vol: 0.003,
+    single: {"status": "unknown", "minQty": null, "note": "Условие поштучной работы не подтверждено."},
+    minOrder: null,
   },
   {
     slug: "taya-hibi-soup-bowl",
@@ -769,6 +885,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % розницы",
     confirmed: true,
     wholesale: {"at250": 228.52, "at500": 225.87, "at1000": 224.54},
+    exwEur: 132.0151,
+    vol: 0.003,
+    single: {"status": "no", "minQty": 20, "note": "Минимальный заказ 20 штук (письмо 23.11.2026)."},
+    minOrder: 20,
   },
   {
     slug: "taya-lacquer-spoon",
@@ -795,6 +915,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % розницы",
     confirmed: true,
     wholesale: {"at250": 81.96, "at500": 79.31, "at1000": 77.98},
+    exwEur: 44.005,
+    vol: 0.0004,
+    single: {"status": "no", "minQty": 20, "note": "Минимальный заказ 20 штук (письмо 23.11.2026)."},
+    minOrder: 20,
   },
   {
     slug: "taya-saigetsu-deep-bowl",
@@ -821,6 +945,10 @@ export const products: Product[] = [
     costBasis: "подтверждено: 70 % розницы",
     confirmed: true,
     wholesale: {"at250": 301.41, "at500": 298.76, "at1000": 297.44},
+    exwEur: 176.0201,
+    vol: 0.003,
+    single: {"status": "no", "minQty": 20, "note": "Минимальный заказ 20 штук (письмо 23.11.2026)."},
+    minOrder: 20,
   },
   {
     slug: "baizan-jimoto-mug",
@@ -847,6 +975,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 43.36, "at500": 40.71, "at1000": 39.38},
+    exwEur: 20.5052,
+    vol: 0.0015,
+    single: {"status": "unknown", "minQty": null, "note": "Условие поштучной работы не подтверждено."},
+    minOrder: null,
   },
   {
     slug: "baizan-karakusa-mug",
@@ -873,6 +1005,10 @@ export const products: Product[] = [
     costBasis: "коридор: 52 % розницы (не подтверждено)",
     confirmed: false,
     wholesale: {"at250": 19.14, "at500": 16.49, "at1000": 15.16},
+    exwEur: 5.8841,
+    vol: 0.0015,
+    single: {"status": "unknown", "minQty": null, "note": "Условие поштучной работы не подтверждено."},
+    minOrder: null,
   },
   {
     slug: "toa-kitchen-shears",
@@ -899,6 +1035,10 @@ export const products: Product[] = [
     costBasis: "EXW-прайс мастерской",
     confirmed: true,
     wholesale: {"at250": 26.34, "at500": 23.69, "at1000": 22.37},
+    exwEur: 10.2869,
+    vol: 0.0012,
+    single: {"status": "yes", "minQty": 1, "note": "Цены даны поштучно (прайс 24.11.2026), минимальный лот по позиции."},
+    minOrder: 1,
   },
   {
     slug: "toa-washou-scissors",
@@ -925,6 +1065,10 @@ export const products: Product[] = [
     costBasis: "цена не опубликована мастерской",
     confirmed: true,
     wholesale: null,
+    exwEur: null,
+    vol: 0.0008,
+    single: {"status": "yes", "minQty": 1, "note": "Цены даны поштучно (прайс 24.11.2026), минимальный лот по позиции."},
+    minOrder: 1,
   },
   {
     slug: "toa-kitchen-scissors-tdk-9",
@@ -951,6 +1095,10 @@ export const products: Product[] = [
     costBasis: "EXW-прайс мастерской",
     confirmed: true,
     wholesale: {"at250": 19.6, "at500": 16.95, "at1000": 15.62},
+    exwEur: 6.2864,
+    vol: 0.0008,
+    single: {"status": "yes", "minQty": 1, "note": "Цены даны поштучно (прайс 24.11.2026), минимальный лот по позиции."},
+    minOrder: 1,
   },
   {
     slug: "toa-santoku-aus8",
@@ -977,8 +1125,28 @@ export const products: Product[] = [
     costBasis: "EXW-прайс мастерской",
     confirmed: true,
     wholesale: {"at250": 65.92, "at500": 63.27, "at1000": 61.95},
+    exwEur: 34.2896,
+    vol: 0.0006,
+    single: {"status": "yes", "minQty": 1, "note": "Цены даны поштучно (прайс 24.11.2026), минимальный лот по позиции."},
+    minOrder: 1,
   },
 ];
+
+/**
+ * Числа расчёта цены — те же, что в модели: scripts/pricing_model.py.
+ * Страница считает цену из них в браузере, поэтому видно, как она падает с объёмом.
+ */
+export const pricing = {
+  fx: 174.98,
+  fxDate: "10.12.2026",
+  freight: 180.0,
+  fixed: 800.0,
+  packaging: 2.2,
+  breakage: 0.02,
+  finance: 0.015,
+  duty: 0.0,
+  margin: 1.6,
+};
 
 export const collections = Array.from(
   new Map(products.map((p) => [p.category, products.filter((x) => x.category === p.category)])).entries()
